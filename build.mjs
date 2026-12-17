@@ -14,7 +14,7 @@ await build({ ...common, entryPoints: ['src/auto.ts'], format: 'iife', outfile: 
 await build({ ...common, entryPoints: ['src/index.ts'], format: 'esm', outfile: 'dist/padiway.esm.js' });
 // React wrapper reuses padiway.esm.js instead of bundling a second copy of the core.
 const coreExternal = { name: 'core-external', setup(b) { b.onResolve({ filter: /^\.\/index$/ }, () => ({ path: './padiway.esm.js', external: true })); } };
-await build({ ...common, entryPoints: ['src/react.ts'], format: 'esm', outfile: 'dist/react.js', external: ['react'], plugins: [coreExternal] });
+await build({ ...common, entryPoints: ['src/react.ts'], format: 'esm', outfile: 'dist/react.js', external: ['react'], plugins: [coreExternal], banner: { js: "'use client';" } });
 
 // One small file per extra language: registers itself with window.Padiway.
 for (const c of EXTRA) {

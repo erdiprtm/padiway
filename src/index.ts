@@ -40,7 +40,9 @@ const SCALES = [1, 1.15, 1.3, 1.5];
 const CONTRASTS: Contrast[] = ['off', 'high', 'dark', 'light'];
 const RATES = [0.8, 1, 1.25];
 const ROOT_ID = 'padiway-root';
-const REPO = 'https://github.com/erdiprtm/padiway';
+const SITE = 'https://erdiprtm.github.io/padiway/';
+// Musimpanen Intelligence sun mark, used in the panel footer.
+const MARK = '<svg class="mark" viewBox="10 10 44 44" aria-hidden="true"><defs><linearGradient id="pw-sun" x1="0" y1="10" x2="0" y2="54" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF5F2E"/><stop offset=".35" stop-color="#FF3D9A"/><stop offset=".62" stop-color="#00D68F"/><stop offset="1" stop-color="#0A5CFF"/></linearGradient><mask id="pw-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><path d="M2 34C20 28 44 28 62 34M2 43C20 37 44 37 62 43M2 52C20 46 44 46 62 52" stroke="#000" stroke-width="4.5" fill="none"/></mask></defs><circle cx="32" cy="32" r="22" fill="url(#pw-sun)" mask="url(#pw-cut)"/></svg>';
 // Where on-demand language files live. Set from the script tag's src; npm users fall back to jsDelivr.
 let i18nBase = `https://cdn.jsdelivr.net/npm/padiway@${typeof __VERSION__ === 'string' ? __VERSION__ : 'latest'}/dist/i18n/`;
 export function setI18nBase(url: string) { i18nBase = url.endsWith('/') ? url : url + '/'; }
@@ -314,7 +316,7 @@ export class Padiway {
       </div>
       <div class="row"><button type="button" class="btn" data-act="reset">${esc(t.reset)}</button></div>
     </div>
-    <div class="foot"><a href="${REPO}" target="_blank" rel="noopener">${esc(t.about)}</a><span aria-hidden="true">Alt+A</span></div>
+    <div class="foot"><a class="brand" href="${SITE}" target="_blank" rel="noopener" dir="ltr" lang="en" title="${esc(t.about)}">${MARK}<span><b>Padiway</b> <small>by Musimpanen Intelligence</small></span></a><span aria-hidden="true">Alt+A</span></div>
   </div>
 </div>`;
     if (focusSel) (this.root.querySelector(focusSel) as HTMLElement)?.focus();

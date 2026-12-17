@@ -61,7 +61,7 @@ export const UI_CSS = `
 .outline .l2{padding-inline-start:24px}.outline .l3{padding-inline-start:36px}
 select{min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid #d6dae1;font:inherit;background:#fff;color:#14181f}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 16px;border-top:1px solid #eceff3;font-size:13px}
-.foot a{color:#1f4fd1}
+.foot a{color:#1f4fd1}.brand{display:inline-flex;align-items:center;gap:8px;color:#14181f!important;text-decoration:none}.brand:hover b,.brand:focus-visible b{text-decoration:underline}.brand small{color:#5b6472;font-size:12px}.mark{width:20px;height:20px;flex:none}
 .note{font-size:13px;color:#8a1c1c;margin:6px 0 0}
 .guide{position:fixed;left:0;right:0;height:44px;margin-top:-22px;border-top:3px solid #ff8a00;border-bottom:3px solid #ff8a00;background:rgba(255,200,0,.12);pointer-events:none}
 .guide[hidden],.pill[hidden]{display:none}
