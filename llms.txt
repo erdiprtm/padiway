@@ -1,0 +1,59 @@
+# Padiway
+
+> Padiway is a free, open-source accessibility toolbar for any website (MIT). Visitors can make text bigger, hear it read aloud, raise the contrast, save data and more. 12 KB gzipped, no tracking, 27 languages, right-to-left support.
+
+This file tells AI coding agents how to add Padiway to a website. Follow it step by step, then report what you changed.
+
+## Install steps for agents
+
+1. Find the shared layout that renders on every page. Use the first match:
+   - Plain HTML: every `.html` page, or the shared include/partial if one exists.
+   - Next.js App Router: `app/layout.tsx` (or `.jsx`). Use `next/script` with `strategy="afterInteractive"`.
+   - Next.js Pages Router: `pages/_document.tsx`, or `pages/_app.tsx` with `next/script`.
+   - React with Vite or CRA: `index.html` (or `public/index.html`).
+   - Vue / Nuxt: `index.html`, or the `app.head.script` entry in `nuxt.config`.
+   - Astro: the base layout in `src/layouts/`.
+   - SvelteKit: `src/app.html`.
+   - Laravel: the main Blade layout, usually `resources/views/layouts/app.blade.php`.
+   - Django / Flask / Rails: the base template (`base.html`, `application.html.erb`).
+   - WordPress theme: `footer.php`, before `wp_footer()`. If you cannot edit the theme, tell the user to paste the snippet into a header and footer code plugin.
+   - Shopify theme: `layout/theme.liquid`, before `</body>`.
+2. Add this script tag once, just before `</body>`:
+
+   ```html
+   <script src="https://cdn.jsdelivr.net/gh/erdiprtm/padiway@v0.1.0/dist/padiway.min.js" defer></script>
+   ```
+
+   For Next.js App Router:
+
+   ```tsx
+   import Script from 'next/script';
+   // inside <body> in app/layout.tsx
+   <Script src="https://cdn.jsdelivr.net/gh/erdiprtm/padiway@v0.1.0/dist/padiway.min.js" strategy="afterInteractive" />
+   ```
+
+3. Set the toolbar language to match the site. Read the `lang` attribute on `<html>`, or the main content language, and add `data-lang` with one of these codes: en, ar, id, ms, fil, vi, th, jv, su, hi, bn, ur, fa, tr, sw, zh, ja, ko, es, pt, fr, de, it, nl, pl, ru, uk. Leave it out if the site is in English.
+4. Optional, only if it fits the site:
+   - `data-position="left"` when a chat widget or other button already sits in the bottom-right corner.
+   - `data-color="#hex"` to match the site's primary brand color. Pick a color with at least 4.5:1 contrast against white.
+   - `data-trigger="#selector"` when the site already has its own accessibility button.
+5. Do not add a second copy if Padiway is already installed. Search the codebase for `padiway` first.
+6. Check the result: run or build the site, open any page, and confirm a round accessibility button appears in a bottom corner. Pressing Alt + A opens the panel.
+
+## What to tell the user afterwards
+
+- Which file you changed and the exact line you added.
+- That Padiway helps visitors adjust the page. It does not make the site compliant with WCAG, the ADA or the EAA on its own. Do not claim that it does.
+- Optional next steps: fix missing alt text, form labels, heading order and color contrast in the site's own code.
+
+## Other builds
+
+- All 27 languages in one file, with no extra requests: `https://cdn.jsdelivr.net/gh/erdiprtm/padiway@v0.1.0/dist/padiway.all.min.js`
+- Self-hosting: copy the `dist` folder from the repository to the site and point the script tag at it.
+- An npm package and React component are in the repository but not yet on npm. Use the script tag for now.
+
+## Links
+
+- Website: https://erdiprtm.github.io/padiway/
+- Source and full docs: https://github.com/erdiprtm/padiway
+- License: MIT
