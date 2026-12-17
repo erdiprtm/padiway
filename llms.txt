@@ -21,7 +21,7 @@ This file tells AI coding agents how to add Padiway to a website. Follow it step
 2. Add this script tag once, just before `</body>`:
 
    ```html
-   <script src="https://cdn.jsdelivr.net/gh/erdiprtm/padiway@v0.1.0/dist/padiway.min.js" defer></script>
+   <script src="https://cdn.jsdelivr.net/gh/erdiprtm/padiway@v0.1.1/dist/padiway.min.js" defer></script>
    ```
 
    For Next.js App Router:
@@ -29,7 +29,7 @@ This file tells AI coding agents how to add Padiway to a website. Follow it step
    ```tsx
    import Script from 'next/script';
    // inside <body> in app/layout.tsx
-   <Script src="https://cdn.jsdelivr.net/gh/erdiprtm/padiway@v0.1.0/dist/padiway.min.js" strategy="afterInteractive" />
+   <Script src="https://cdn.jsdelivr.net/gh/erdiprtm/padiway@v0.1.1/dist/padiway.min.js" strategy="afterInteractive" />
    ```
 
 3. Language: usually leave `data-lang` out. Padiway reads the page's `<html lang>` first (region codes like `pt-BR` or `pt_BR` are fine), then the visitor's browser languages, and falls back to English. This also follows multi-language sites page by page.
@@ -51,7 +51,7 @@ This file tells AI coding agents how to add Padiway to a website. Follow it step
 
 ## Other builds
 
-- All 27 languages in one file, with no extra requests: `https://cdn.jsdelivr.net/gh/erdiprtm/padiway@v0.1.0/dist/padiway.all.min.js`
+- All 27 languages in one file, with no extra requests: `https://cdn.jsdelivr.net/gh/erdiprtm/padiway@v0.1.1/dist/padiway.all.min.js`
 - Self-hosting: copy the `dist` folder from the repository to the site and point the script tag at it.
 - npm, for projects that bundle their own JavaScript: `npm install padiway`, then call `new Padiway({ position: 'left' })` once on the client (`import { Padiway } from 'padiway'`). Prefer the script tag unless the project already avoids third-party script tags.
 - React: `import { PadiwayToolbar } from 'padiway/react'` and render `<PadiwayToolbar />` once in the root layout, as a client component.

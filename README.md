@@ -14,7 +14,7 @@ A free, open-source accessibility toolbar for the whole web. Built for cheap pho
 One line, anywhere in your page:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/erdiprtm/padiway@v0.1.0/dist/padiway.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/erdiprtm/padiway@v0.1.1/dist/padiway.min.js"></script>
 ```
 
 Or self-host: copy `dist/padiway.min.js` and the `dist/i18n/` folder to your server.
