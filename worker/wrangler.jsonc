@@ -1,11 +1,13 @@
 {
   // Padiway Pro API: license checks, AI tools and anonymous usage counts.
   "name": "padiway-api",
+  "account_id": "f9b33b2c2aa81960b4d3144f45e4065e",
   "main": "src/index.ts",
   "compatibility_date": "2026-10-12",
   "workers_dev": true,
+  "routes": [{ "pattern": "padiway-api.musimpanen.id", "custom_domain": true }],
   "ai": { "binding": "AI" },
-  "d1_databases": [{ "binding": "DB", "database_name": "padiway", "database_id": "REPLACE_AFTER_CREATE" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "padiway", "database_id": "12b8deaa-3d8e-4801-8aaa-7110b242db36" }],
   "vars": {
     "VISION_MODEL": "@cf/meta/llama-4-scout-17b-16e-instruct",
     "TEXT_MODEL": "@cf/meta/llama-4-scout-17b-16e-instruct",
