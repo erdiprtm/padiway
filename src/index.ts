@@ -392,6 +392,8 @@ export class Padiway {
     if (s.motion) document.querySelectorAll('video').forEach((v) => { if (v.autoplay || !v.paused) v.pause(); });
     this.applyTextSize();
     this.applyDataSaver();
+    // Let pages react to changes (e.g. sync their own controls).
+    document.dispatchEvent(new CustomEvent('padiway:change', { detail: { ...s } }));
   }
 
   private applyDynamic() {

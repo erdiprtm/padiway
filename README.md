@@ -52,6 +52,8 @@ import { PadiwayToolbar } from 'padiway/react';
 
 API: `padiway.open()`, `close()`, `toggle()`, `reset()`, `set('textSize', 2)`, `setLanguage('hi')`, `destroy()`. Keyboard: `Alt + A` (ignored while typing in a field, so characters like ą and å still work).
 
+Event: `document.addEventListener('padiway:change', (e) => console.log(e.detail))` fires with the current settings whenever they change.
+
 ## Features
 
 | Feature | How it works |
