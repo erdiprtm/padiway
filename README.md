@@ -82,7 +82,7 @@ Settings are saved per device in `localStorage` and follow the visitor across pa
 | East Asia | 中文（简体）, 日本語, 한국어 |
 | Americas, Europe | Español, Português, Français, Deutsch, Italiano, Nederlands, Polski, Русский, Українська |
 
-Only English and Indonesian have been reviewed by native speakers so far. The rest are drafts: corrections are very welcome.
+Translations other than English are drafts and still need review by native speakers. Corrections are very welcome.
 
 Files:
 
