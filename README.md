@@ -59,7 +59,7 @@ API: `padiway.open()`, `close()`, `toggle()`, `reset()`, `set('textSize', 2)`, `
 | Contrast | High, dark and light |
 | Easy mode | 48 px controls, underlined links, strong focus outline |
 | Read aloud | Tap any text, or read the whole page. Uses the Web Speech API and the phone's own voice for the text's language. Adjustable speed |
-| Data saver | Hides images and video behind a "Show image" button and holds back images that have not started loading. Load Padiway early in `<head>` to save the most |
+| Data saver | Hides images and video behind a "Show image" button and holds back images that have not started loading |
 | Readable font | Swaps to a plain, wide font. Icon fonts are kept |
 | Stop motion | Ends CSS animations and transitions, pauses video |
 | Reading guide | A highlight bar that follows the finger or pointer |
