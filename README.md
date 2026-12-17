@@ -7,14 +7,14 @@ A free, open-source accessibility toolbar for the whole web. Built for cheap pho
 - **For people new to the web:** an easy mode, and read-aloud on any text using the voices already on the phone.
 - **Saves mobile data:** with data saver on, images load only when tapped.
 
-[Live demo](https://erdiprtm.github.io/padiway/demo/) · [Bahasa Indonesia](https://erdiprtm.github.io/padiway/demo/?lang=id) · [العربية](https://erdiprtm.github.io/padiway/demo/?lang=ar)
+**[Live demo](https://erdiprtm.github.io/padiway/demo/)**
 
 ## Install
 
 One line, anywhere in your page:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/erdiprtm/padiway@v0.1.0/dist/padiway.min.js" data-lang="id"></script>
+<script src="https://cdn.jsdelivr.net/gh/erdiprtm/padiway@v0.1.0/dist/padiway.min.js"></script>
 ```
 
 Or self-host: copy `dist/padiway.min.js` and the `dist/i18n/` folder to your server.
@@ -27,7 +27,7 @@ npm i padiway
 
 ```js
 import { Padiway } from 'padiway';
-new Padiway({ lang: 'id', position: 'left' });
+new Padiway({ lang: 'en', position: 'left' });
 ```
 
 React:
@@ -35,7 +35,7 @@ React:
 ```jsx
 import { PadiwayToolbar } from 'padiway/react';
 
-<PadiwayToolbar lang="ar" position="left" />
+<PadiwayToolbar position="left" />
 ```
 
 ## Options
