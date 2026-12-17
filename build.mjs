@@ -16,6 +16,9 @@ await build({ ...common, entryPoints: ['src/index.ts'], format: 'esm', outfile: 
 const coreExternal = { name: 'core-external', setup(b) { b.onResolve({ filter: /^\.\/index$/ }, () => ({ path: './padiway.esm.js', external: true })); } };
 await build({ ...common, entryPoints: ['src/react.ts'], format: 'esm', outfile: 'dist/react.js', external: ['react'], plugins: [coreExternal], banner: { js: "'use client';" } });
 
+// Pro add-on: loaded on demand only when the script tag has data-key.
+await build({ ...common, entryPoints: ['src/pro.ts'], format: 'iife', outfile: 'dist/pro.js' });
+
 // One small file per extra language: registers itself with window.Padiway.
 for (const c of EXTRA) {
   await build({
@@ -33,6 +36,7 @@ await build({ ...common, format: 'iife', outfile: 'dist/padiway.all.min.js', std
 const size = (f) => { const b = readFileSync(f); return `${(b.length / 1024).toFixed(1)} KB, gzip ${(gzipSync(b).length / 1024).toFixed(1)} KB`; };
 console.log(`padiway.min.js (en,id,ar + on demand) ${size('dist/padiway.min.js')}`);
 console.log(`padiway.all.min.js (27 languages)    ${size('dist/padiway.all.min.js')}`);
+console.log(`pro.js              ${size('dist/pro.js')}`);
 console.log(`i18n/hi.js          ${size('dist/i18n/hi.js')}`);
 
 mkdirSync('dist/types', { recursive: true });

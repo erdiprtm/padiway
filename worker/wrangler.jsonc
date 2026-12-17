@@ -1,0 +1,15 @@
+{
+  // Padiway Pro API: license checks, AI tools and anonymous usage counts.
+  "name": "padiway-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-12",
+  "workers_dev": true,
+  "ai": { "binding": "AI" },
+  "d1_databases": [{ "binding": "DB", "database_name": "padiway", "database_id": "REPLACE_AFTER_CREATE" }],
+  "vars": {
+    "VISION_MODEL": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "TEXT_MODEL": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "AI_DAILY_LIMIT": "500"
+  }
+  // ADMIN_SECRET is a secret: npx wrangler secret put ADMIN_SECRET
+}

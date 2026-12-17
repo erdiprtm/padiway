@@ -32,7 +32,25 @@ export interface Options {
   trigger?: string; // CSS selector of your own button that opens the panel
   skipLink?: boolean;
   storageKey?: string;
+  // Pro: license key, API address and your own brand for the panel footer.
+  key?: string;
+  api?: string;
+  brandName?: string;
+  brandLogo?: string;
+  brandUrl?: string;
 }
+
+// Pro plugs into the panel through these hooks (see src/pro.ts).
+export interface ProHooks {
+  footer?(): string | null; // HTML for the footer brand, or null to keep the free credit
+  section?(): string; // extra panel section HTML
+  act?(name: string, btn: HTMLElement): boolean; // handle a data-act button; true when handled
+  pageClick?(e: MouseEvent): boolean; // handle a page click; true when handled
+  destroy?(): void;
+}
+export type ProFactory = (pw: Padiway) => ProHooks | Promise<ProHooks | null> | null;
+let proFactory: ProFactory | null = null;
+const proWaiting: Padiway[] = [];
 
 const LANGS: Record<string, Dict> = { ...(BUILTIN as Record<string, Dict>) };
 const RTL = new Set(['ar', 'fa', 'ur', 'he']);
@@ -46,6 +64,16 @@ const MARK = '<svg class="mark" viewBox="10 10 44 44" aria-hidden="true"><defs><
 // Where on-demand language files live. Set from the script tag's src; npm users fall back to jsDelivr.
 let i18nBase = `https://cdn.jsdelivr.net/npm/padiway@${typeof __VERSION__ === 'string' ? __VERSION__ : 'latest'}/dist/i18n/`;
 export function setI18nBase(url: string) { i18nBase = url.endsWith('/') ? url : url + '/'; }
+// pro.js sits next to the i18n folder.
+function loadPro() {
+  if (proFactory || document.getElementById('padiway-pro')) return;
+  (window as unknown as { Padiway?: unknown }).Padiway ||= Padiway;
+  const sc = document.createElement('script');
+  sc.id = 'padiway-pro';
+  sc.src = i18nBase.replace(/i18n\/$/, 'pro.js');
+  sc.async = true;
+  document.head.appendChild(sc);
+}
 const pending: Record<string, Promise<void>> = {};
 export function loadLanguage(code: string): Promise<void> {
   if (LANGS[code] || !ALL.includes(code)) return Promise.resolve();
@@ -111,7 +139,8 @@ const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 
 export class Padiway {
   state: State;
-  opts: Required<Omit<Options, 'trigger' | 'lang'>> & Pick<Options, 'trigger' | 'lang'>;
+  opts: Required<Pick<Options, 'position' | 'color' | 'offsetX' | 'offsetY' | 'skipLink' | 'storageKey'>> & Omit<Options, 'position' | 'color' | 'offsetX' | 'offsetY' | 'skipLink' | 'storageKey'>;
+  pro: ProHooks | null = null;
   private host!: HTMLElement;
   private root!: ShadowRoot;
   private pageStyle!: HTMLStyleElement;
@@ -139,6 +168,34 @@ export class Padiway {
     this.mount();
     this.applyAll();
     if (!LANGS[this.state.lang]) loadLanguage(this.state.lang).then(() => this.render());
+    if (o.key) { if (proFactory) this.startPro(); else { proWaiting.push(this); loadPro(); } }
+  }
+
+  // ---------- Pro ----------
+  static registerPro(f: ProFactory) {
+    proFactory = f;
+    proWaiting.splice(0).forEach((pw) => pw.startPro());
+  }
+  private async startPro() {
+    if (!proFactory || this.destroyed) return;
+    try { this.pro = (await proFactory(this)) || null; } catch { this.pro = null; }
+    if (this.pro && !this.destroyed) this.render();
+  }
+  /** Shadow root of the panel, for Pro UI. */
+  get ui(): ShadowRoot { return this.root; }
+  /** Re-draw the panel. */
+  refresh() { this.render(); }
+  /** Read text aloud in the given language, with the visitor's speed. */
+  say(text: string, lang = this.state.lang) { return this.speak(this.chunk(text), lang); }
+  /** Stop reading aloud. */
+  hush() { this.stopSpeech(); }
+  /** Main text of the page, without the toolbar or navigation. */
+  pageText(max = 12000) {
+    const main = document.querySelector<HTMLElement>('main,[role="main"],article') || document.body;
+    const clone = main.cloneNode(true) as HTMLElement;
+    clone.querySelectorAll(`#${ROOT_ID},script,style,noscript,nav,.pw-skip,.pw-img-btn,[aria-hidden="true"]`).forEach((n) => n.remove());
+    const text = (main === document.body ? clone.textContent : main.innerText) || '';
+    return { text: text.replace(/\s+/g, ' ').trim().slice(0, max), lang: this.textLang(main) };
   }
 
   // ---------- storage ----------
@@ -187,6 +244,8 @@ export class Padiway {
   // Removes the toolbar and undoes its page changes, but keeps the visitor's saved settings.
   destroy() {
     this.destroyed = true;
+    this.pro?.destroy?.();
+    this.pro = null;
     clearTimeout(this.mutTimer);
     this.observer?.disconnect();
     this.stopSpeech();
@@ -314,14 +373,21 @@ export class Padiway {
         <label for="pw-lang" style="font-weight:600">${esc(t.language)}</label>
         <select id="pw-lang" name="lang">${Padiway.languages.map((k) => `<option value="${k}" ${k === s.lang ? 'selected' : ''}>${esc(LANGS[k]?._name || NAMES[k] || k)}</option>`).join('')}</select>
       </div>
+      ${this.pro?.section?.() || ''}
       <div class="row"><button type="button" class="btn" data-act="reset">${esc(t.reset)}</button></div>
     </div>
-    <div class="foot"><a class="brand" href="${SITE}" target="_blank" rel="noopener" dir="ltr" lang="en" title="${esc(t.about)}">${MARK}<span><b>Padiway</b> <small>by Musimpanen Intelligence</small></span></a><span aria-hidden="true">Alt+A</span></div>
+    <div class="foot">${this.footBrand(t)}<span aria-hidden="true">Alt+A</span></div>
   </div>
 </div>`;
     if (focusSel) (this.root.querySelector(focusSel) as HTMLElement)?.focus();
     const skip = document.querySelector('.pw-skip');
     if (skip) skip.textContent = t.skip;
+  }
+
+  private footBrand(t: Dict) {
+    const custom = this.pro?.footer?.();
+    if (custom != null) return custom;
+    return `<a class="brand" href="${SITE}" target="_blank" rel="noopener" dir="ltr" lang="en" title="${esc(t.about)}">${MARK}<span><b>Padiway</b> <small>by Musimpanen Intelligence</small></span></a>`;
   }
 
   private profileOn(k: string) {
@@ -340,6 +406,7 @@ export class Padiway {
     const btn = (e.target as HTMLElement).closest('[data-act]') as HTMLElement | null;
     if (!btn) return;
     const s = this.state;
+    if (this.pro?.act?.(btn.dataset.act!, btn)) return;
     switch (btn.dataset.act) {
       case 'toggle': return this.toggle();
       case 'close': return this.close();
@@ -580,6 +647,7 @@ export class Padiway {
   }
 
   private onPageClick(e: MouseEvent) {
+    if (!e.composedPath().includes(this.host) && this.pro?.pageClick?.(e)) return;
     if (!this.state.reading || e.composedPath().includes(this.host)) return;
     const target = e.target as HTMLElement;
     if (target.closest('.pw-img-btn,.pw-skip')) return;
@@ -615,5 +683,10 @@ export function optionsFromScript(el: HTMLOrSVGScriptElement | null): Options | 
     offsetY: d.offsetY ? Number(d.offsetY) : undefined,
     trigger: d.trigger || undefined,
     skipLink: d.skipLink !== 'false',
+    key: d.key || undefined,
+    api: d.api || undefined,
+    brandName: d.brandName || undefined,
+    brandLogo: d.brandLogo || undefined,
+    brandUrl: d.brandUrl || undefined,
   };
 }

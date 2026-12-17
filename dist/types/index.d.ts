@@ -26,12 +26,26 @@ export interface Options {
     trigger?: string;
     skipLink?: boolean;
     storageKey?: string;
+    key?: string;
+    api?: string;
+    brandName?: string;
+    brandLogo?: string;
+    brandUrl?: string;
 }
+export interface ProHooks {
+    footer?(): string | null;
+    section?(): string;
+    act?(name: string, btn: HTMLElement): boolean;
+    pageClick?(e: MouseEvent): boolean;
+    destroy?(): void;
+}
+export type ProFactory = (pw: Padiway) => ProHooks | Promise<ProHooks | null> | null;
 export declare function setI18nBase(url: string): void;
 export declare function loadLanguage(code: string): Promise<void>;
 export declare class Padiway {
     state: State;
-    opts: Required<Omit<Options, 'trigger' | 'lang'>> & Pick<Options, 'trigger' | 'lang'>;
+    opts: Required<Pick<Options, 'position' | 'color' | 'offsetX' | 'offsetY' | 'skipLink' | 'storageKey'>> & Omit<Options, 'position' | 'color' | 'offsetX' | 'offsetY' | 'skipLink' | 'storageKey'>;
+    pro: ProHooks | null;
     private host;
     private root;
     private pageStyle;
@@ -43,6 +57,21 @@ export declare class Padiway {
     private lastFocus;
     private listeners;
     constructor(options?: Options);
+    static registerPro(f: ProFactory): void;
+    private startPro;
+    /** Shadow root of the panel, for Pro UI. */
+    get ui(): ShadowRoot;
+    /** Re-draw the panel. */
+    refresh(): void;
+    /** Read text aloud in the given language, with the visitor's speed. */
+    say(text: string, lang?: string): Promise<void>;
+    /** Stop reading aloud. */
+    hush(): void;
+    /** Main text of the page, without the toolbar or navigation. */
+    pageText(max?: number): {
+        text: string;
+        lang: string;
+    };
     private load;
     private clean;
     private save;
@@ -62,6 +91,7 @@ export declare class Padiway {
     private on;
     private mount;
     private render;
+    private footBrand;
     private profileOn;
     private headings;
     private outlineHtml;

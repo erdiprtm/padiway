@@ -2,3 +2,5 @@ node_modules
 .DS_Store
 .playwright-mcp
 img/people/*.png
+worker/.wrangler/
+worker/node_modules/

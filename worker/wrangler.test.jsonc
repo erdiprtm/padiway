@@ -1,0 +1,8 @@
+{
+  // Local tests only: no AI binding, so nothing reaches Cloudflare. Run with --var MOCK_AI:1
+  "name": "padiway-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-12",
+  "d1_databases": [{ "binding": "DB", "database_name": "padiway", "database_id": "REPLACE_AFTER_CREATE" }],
+  "vars": { "VISION_MODEL": "x", "TEXT_MODEL": "x", "AI_DAILY_LIMIT": "3" }
+}

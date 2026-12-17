@@ -101,6 +101,29 @@ Padiway.addLanguage('hi', { title: 'सुलभता', textSize: 'टेक्
 
 Missing strings fall back to English. To add one to the package, add it to [`scripts/i18n.py`](scripts/i18n.py), run `python3 scripts/i18n.py`, and open a pull request. Wanted next: Hausa, Amharic, Yoruba, Burmese, Khmer, Nepali, Tamil, Telugu, Marathi, Punjabi.
 
+## Pro
+
+Pro is an optional paid plan, one flat price per site. Add your license key and the toolbar loads a small add-on (`dist/pro.js`, about 4 KB compressed) only on your site:
+
+```html
+<script src="https://cdn.jsdelivr.net/gh/erdiprtm/padiway@v0.1.1/dist/padiway.min.js"
+  data-key="pw_your_key" data-brand-name="Your Brand" data-brand-logo="https://your.site/logo.svg" data-brand-url="https://your.site" defer></script>
+```
+
+| Script attribute | JS option | What it does |
+|---|---|---|
+| `data-key` | `key` | Your Pro license key. Without a valid key for this domain, Padiway stays the free version |
+| `data-brand-name`, `data-brand-logo`, `data-brand-url` | `brandName`, `brandLogo`, `brandUrl` | Your brand in the panel footer, in place of the Padiway credit |
+| `data-api` | `api` | Pro API address, only if you run your own |
+
+Pro adds:
+
+- **Describe image**: visitors tap an image to hear a short AI description in their language.
+- **Simplify page**: visitors get a short, plain-language version of the page to read or hear.
+- **Usage stats**: counts of which tools visitors turn on, with no cookies, visitor IDs or personal data. See them at `dashboard.html` with your dashboard token.
+
+AI answers are labeled as AI-made. The page itself is never changed. The API is a Cloudflare Worker in [`worker/`](worker/).
+
 ## What Padiway is not
 
 Padiway lets visitors adjust a page to their needs. It does **not** make a site accessible or compliant on its own, and it never rewrites your content behind the scenes. Fix issues in your code too: alt text, labels, headings, contrast, keyboard access. Tools like [axe](https://github.com/dequelabs/axe-core) and [WAVE](https://wave.webaim.org/) help.

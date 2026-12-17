@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Padiway Pro usage</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='10 10 44 44'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='10' x2='0' y2='54' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23FF5F2E'/%3E%3Cstop offset='.35' stop-color='%23FF3D9A'/%3E%3Cstop offset='.62' stop-color='%2300D68F'/%3E%3Cstop offset='1' stop-color='%230A5CFF'/%3E%3C/linearGradient%3E%3Cmask id='m' maskUnits='userSpaceOnUse' x='0' y='0' width='64' height='64'%3E%3Crect width='64' height='64' fill='%23fff'/%3E%3Cpath d='M2 34C20 28 44 28 62 34M2 43C20 37 44 37 62 43M2 52C20 46 44 46 62 52' stroke='%23000' stroke-width='4.5' fill='none'/%3E%3C/mask%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='22' fill='url(%23g)' mask='url(%23m)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFFFFF; --tint: #F6F6F7; --card: #FFFFFF; --line: #E8E8EB;
+    --text: #0A0A0B; --text-2: #55555C; --human: #FF3D9A; --nature: #00D68F; --ai: #0A5CFF;
+    --dark: #0A0A0B; --on-dark: #FFFFFF; --font: "Inter", "Helvetica Neue", Arial, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #000; --tint: #0B0B0C; --card: #111113; --line: #232327; --text: #FFF; --text-2: #A6A6AE; --ai: #3D7BFF; --dark: #FFF; --on-dark: #000; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--tint); color: var(--text); font: 17px/1.55 var(--font); -webkit-font-smoothing: antialiased; }
+  h1, h2, p { margin: 0; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 16px 80px; }
+  :focus-visible { outline: 3px solid var(--ai); outline-offset: 3px; border-radius: 6px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 40px; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -.02em; text-decoration: none; color: inherit; }
+  .logo svg { width: 28px; height: 28px; }
+  h1 { font-size: clamp(32px, 5vw, 48px); font-weight: 650; letter-spacing: -.04em; line-height: 1.05; }
+  .lede { margin-top: 10px; color: var(--text-2); max-width: 52ch; }
+  .card { margin-top: 24px; padding: clamp(20px, 3vw, 32px); border-radius: 24px; background: var(--card); border: 1px solid var(--line); }
+  form { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+  label { width: 100%; font-weight: 600; }
+  input { flex: 1 1 280px; min-height: 48px; padding: 0 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; }
+  button { min-height: 48px; padding: 0 22px; border: 0; border-radius: 99px; background: var(--dark); color: var(--on-dark); font: inherit; font-weight: 600; cursor: pointer; }
+  .err { margin-top: 12px; color: #C4002F; font-weight: 600; }
+  @media (prefers-color-scheme: dark) { .err { color: #FF7A9C; } }
+  .kpis { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-top: 24px; }
+  .kpi { padding: 20px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); }
+  .kpi b { display: block; font-size: 34px; font-weight: 650; letter-spacing: -.04em; }
+  .kpi span { color: var(--text-2); font-size: 15px; }
+  .kpi b.s { font-size: 19px; letter-spacing: -.01em; line-height: 1.35; padding: 8px 0 6px; overflow-wrap: anywhere; }
+  h2 { font-size: 22px; font-weight: 650; letter-spacing: -.03em; }
+  .bars { display: grid; gap: 10px; margin-top: 18px; }
+  .bar { display: grid; grid-template-columns: minmax(120px, 200px) minmax(0, 1fr) 56px; gap: 12px; align-items: center; font-size: 15px; }
+  .bar i { display: block; height: 12px; border-radius: 6px; background: var(--ai); min-width: 2px; }
+  .bar b { text-align: end; font-variant-numeric: tabular-nums; }
+  .days { display: flex; align-items: flex-end; gap: 3px; height: 120px; margin-top: 18px; }
+  .days i { flex: 1; background: var(--nature); border-radius: 3px 3px 0 0; min-height: 2px; }
+  .note { margin-top: 14px; color: var(--text-2); font-size: 15px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="./"><svg viewBox="10 10 44 44" aria-hidden="true"><defs><linearGradient id="s" x1="0" y1="10" x2="0" y2="54" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF5F2E"/><stop offset=".35" stop-color="#FF3D9A"/><stop offset=".62" stop-color="#00D68F"/><stop offset="1" stop-color="#0A5CFF"/></linearGradient><mask id="c" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><path d="M2 34C20 28 44 28 62 34M2 43C20 37 44 37 62 43M2 52C20 46 44 46 62 52" stroke="#000" stroke-width="4.5" fill="none"/></mask></defs><circle cx="32" cy="32" r="22" fill="url(#s)" mask="url(#c)"/></svg>Padiway</a>
+  </header>
+  <main>
+    <h1>Pro usage</h1>
+    <p class="lede">What visitors turn on, over the last 30 days. Counted without cookies, visitor IDs or personal data.</p>
+
+    <form id="f">
+      <label for="tok">Dashboard token</label>
+      <input id="tok" name="tok" autocomplete="off" spellcheck="false" placeholder="pwa_…" required>
+      <button type="submit">Show usage</button>
+    </form>
+    <p class="err" id="err" role="alert" hidden></p>
+
+    <div id="out" hidden>
+      <div class="kpis" id="kpis"></div>
+      <section class="card" aria-labelledby="h-f"><h2 id="h-f">Tools turned on</h2><div class="bars" id="feat"></div></section>
+      <section class="card" aria-labelledby="h-d"><h2 id="h-d">Panel opens per day</h2><div class="days" id="days" role="img"></div><p class="note" id="days-note"></p></section>
+      <section class="card" aria-labelledby="h-l"><h2 id="h-l">Languages picked</h2><div class="bars" id="langs"></div></section>
+    </div>
+  </main>
+</div>
+<script>
+(function () {
+  var API = 'https://padiway-api.musimpanen.id';
+  // Local testing only: ?api=http://localhost:8799
+  var q = new URLSearchParams(location.search).get('api');
+  if (q && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(q)) API = q;
+  var NAMES = { textSize: 'Bigger text', spacing: 'Text spacing', contrast: 'Contrast', easy: 'Easy mode', font: 'Readable font', motion: 'Stop motion', guide: 'Reading guide', dataSaver: 'Data saver', reading: 'Tap to read', cursor: 'Big cursor', saturation: 'Colors', align: 'Align text', describe: 'Describe image', simplify: 'Simplify page' };
+  var f = document.getElementById('f'), tok = document.getElementById('tok'), err = document.getElementById('err'), out = document.getElementById('out');
+  // Token stays in the address bar fragment, never sent to a server as part of the page URL.
+  var fromHash = location.hash.slice(1);
+  if (/^pwa_/.test(fromHash)) { tok.value = fromHash; load(fromHash); }
+  f.addEventListener('submit', function (e) { e.preventDefault(); load(tok.value.trim()); });
+
+  function el(tag, text) { var n = document.createElement(tag); if (text != null) n.textContent = text; return n; }
+  function bars(box, rows) {
+    box.textContent = '';
+    if (!rows.length) { box.appendChild(el('p', 'Nothing yet.')); return; }
+    var max = Math.max.apply(null, rows.map(function (r) { return r[1]; }));
+    rows.forEach(function (r) {
+      var row = el('div'); row.className = 'bar';
+      var bar = el('i'); bar.style.width = Math.max(1, r[1] / max * 100) + '%';
+      var track = el('span'); track.appendChild(bar);
+      row.appendChild(el('span', r[0])); row.appendChild(track); row.appendChild(el('b', r[1].toLocaleString()));
+      box.appendChild(row);
+    });
+  }
+
+  function load(t) {
+    err.hidden = true;
+    if (!t) return;
+    history.replaceState(null, '', '#' + t);
+    fetch(API + '/v1/stats?admin=' + encodeURIComponent(t)).then(function (r) { return r.json(); }).then(function (d) {
+      if (d.error) throw new Error(d.error === 'invalid_token' ? 'That token was not found.' : 'Could not load usage. Try again later.');
+      var totals = {}, langs = {}, opens = {}, sum = function (o, k, n) { o[k] = (o[k] || 0) + n; };
+      d.hits.forEach(function (h) {
+        if (h.feature === 'open') sum(opens, h.day, h.n);
+        else if (h.feature.indexOf('lang:') === 0) sum(langs, h.feature.slice(5), h.n);
+        else if (NAMES[h.feature]) sum(totals, NAMES[h.feature], h.n);
+      });
+      var aiUsed = d.ai.reduce(function (a, r) { return a + r.n; }, 0);
+      var openSum = Object.keys(opens).reduce(function (a, k) { return a + opens[k]; }, 0);
+      var toolSum = Object.keys(totals).reduce(function (a, k) { return a + totals[k]; }, 0);
+      var k = document.getElementById('kpis'); k.textContent = '';
+      [[openSum, 'panel opens'], [toolSum, 'tools turned on'], [aiUsed, 'AI requests'], [d.sites.join(', '), 'licensed sites']].forEach(function (x) {
+        var c = el('div'); c.className = 'kpi'; var v = el('b', typeof x[0] === 'number' ? x[0].toLocaleString() : x[0]); if (typeof x[0] !== 'number') v.className = 's'; c.appendChild(v); c.appendChild(el('span', x[1])); k.appendChild(c);
+      });
+      bars(document.getElementById('feat'), Object.keys(totals).map(function (n) { return [n, totals[n]]; }).sort(function (a, b) { return b[1] - a[1]; }));
+      bars(document.getElementById('langs'), Object.keys(langs).map(function (n) { return [n, langs[n]]; }).sort(function (a, b) { return b[1] - a[1]; }));
+      var days = document.getElementById('days'); days.textContent = '';
+      var list = [], start = new Date(d.since + 'T00:00:00Z');
+      for (var i = 0; i < 30; i++) { var day = new Date(start.getTime() + i * 864e5).toISOString().slice(0, 10); list.push([day, opens[day] || 0]); }
+      var max = Math.max.apply(null, list.map(function (x) { return x[1]; }).concat([1]));
+      list.forEach(function (x) { var b = el('i'); b.style.height = (x[1] / max * 100) + '%'; b.title = x[0] + ': ' + x[1]; days.appendChild(b); });
+      days.setAttribute('aria-label', 'Panel opens per day, ' + list[0][0] + ' to ' + list[29][0] + '. Busiest day: ' + max + ' opens.');
+      document.getElementById('days-note').textContent = 'From ' + list[0][0] + ' to ' + list[29][0] + '. AI limit: ' + d.aiLimit + ' requests a day.';
+      out.hidden = false;
+    }).catch(function (e) { out.hidden = true; err.textContent = e.message || 'Could not load usage. Try again later.'; err.hidden = false; });
+  }
+})();
+</script>
+</body>
+</html>
