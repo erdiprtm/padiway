@@ -95,7 +95,7 @@
   .nav__links { display: none; gap: 28px; }
   .nav__links a { font-size: 15px; font-weight: 500; text-decoration: none; color: var(--text-2); }
   .nav__links a:hover { color: var(--text); }
-  @media (min-width: 860px) { .nav__links { display: flex; } }
+  @media (min-width: 1000px) { .nav__links { display: flex; } }
 
   /* Hero */
   .hero { position: relative; padding: clamp(56px, 9vw, 112px) 0 clamp(64px, 8vw, 112px); overflow: hidden; isolation: isolate; }
@@ -148,6 +148,95 @@
   .section--tint { background: var(--tint); }
   .section--dark { background: #000; color: #fff; --line: #232327; --text: #FFFFFF; --text-2: #A6A6AE; --text-3: #8A8A92; --card: #111113; }
   .section__head { margin-bottom: clamp(40px, 5vw, 64px); }
+
+  /* Inclusion */
+  .incl { display: grid; gap: 32px; }
+  @media (min-width: 960px) { .incl { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; } }
+  .incl__lead { font-size: clamp(30px, 4.2vw, 52px); font-weight: 600; line-height: 1.06; letter-spacing: -.045em; max-width: 16ch; }
+  .incl__body { display: grid; gap: 16px; margin-top: 20px; font-size: clamp(17px, 1.5vw, 19px); color: var(--text-2); max-width: 52ch; }
+  .facts4 { display: grid; gap: 12px; }
+  @media (min-width: 560px) { .facts4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .fact { padding: 22px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); }
+  .fact b { display: block; font-size: clamp(34px, 4vw, 48px); font-weight: 650; line-height: 1; letter-spacing: -.05em; }
+  .fact:nth-child(1) b { color: var(--human-text); } .fact:nth-child(2) b { color: var(--nature-text); }
+  .fact:nth-child(3) b { color: var(--ai); }
+  .fact span { display: block; margin-top: 10px; color: var(--text-2); font-size: 16px; }
+  .incl__src { margin-top: 14px; font-size: 13px; color: var(--text-2); }
+
+  /* Pinned phone story */
+  .story { display: grid; gap: 0; }
+  .story__phone { position: sticky; top: var(--nav-h); z-index: 2; display: grid; place-items: center; padding: 12px 0 16px; background: var(--bg); }
+  .story__steps { display: grid; }
+  .step { min-height: 52vh; padding: 8px 0 24px; display: flex; flex-direction: column; justify-content: flex-start; }
+  .step h3 { color: var(--text-2); transition: color .3s; }
+  .step.is-on h3 { color: var(--text); }
+  .step__tag i { transition: transform .3s; }
+  .step.is-on .step__tag i { transform: scale(1.3); }
+  .step__tag { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--text-2); }
+  .step__tag i { width: 10px; height: 10px; border-radius: 3px; background: var(--ai); }
+  .step:nth-child(3n+1) .step__tag i { background: var(--human); } .step:nth-child(3n+2) .step__tag i { background: var(--nature); }
+  .step h3 { margin-top: 10px; font-size: clamp(24px, 2.6vw, 34px); font-weight: 600; line-height: 1.1; letter-spacing: -.035em; }
+  .step p { margin-top: 10px; color: var(--text-2); font-size: clamp(17px, 1.5vw, 19px); max-width: 40ch; }
+  @media (min-width: 900px) {
+    .story { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; }
+    .story__phone { order: 2; top: calc(var(--nav-h) + 24px); height: calc(100vh - var(--nav-h) - 48px); padding: 0; background: none; }
+    .step { min-height: 80vh; justify-content: center; padding: 24px 0; }
+  }
+
+  .ph { --s: min(10px, calc((100vh - 260px) / 44)); font-size: var(--s); width: 21em; height: 43em; padding: .7em; border-radius: 3.4em; background: #0A0A0B; box-shadow: var(--shadow), inset 0 0 0 1px #2a2a2e; }
+  @media (min-width: 900px) { .ph { --s: min(15px, calc((100vh - 140px) / 44)); } }
+  .ph__screen { position: relative; height: 100%; overflow: hidden; border-radius: 2.75em; background: #fff; color: #111; font-family: var(--font); transition: background-color .35s, color .35s; }
+  .ph__bar { display: flex; justify-content: space-between; padding: 1em 1.8em .4em; font-size: 1.05em; font-weight: 600; }
+  .ph__bar i { width: 2.2em; height: .9em; border-radius: .3em; border: 1.5px solid currentColor; opacity: .7; }
+  .ph__site { display: flex; align-items: center; justify-content: space-between; padding: .8em 1.6em; border-bottom: 1px solid rgba(0,0,0,.08); font-weight: 700; font-size: 1.2em; letter-spacing: -.02em; }
+  .ph__site span { display: inline-flex; align-items: center; gap: .5em; }
+  .ph__site span::before { content: ""; width: 1em; height: 1em; border-radius: 50%; background: var(--nature); }
+  .ph__site em { width: 1.4em; height: .9em; border-block: 2px solid currentColor; position: relative; }
+  .ph__site em::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px solid currentColor; transform: translateY(-50%); }
+  .ph__body { position: relative; padding: 1.4em 1.6em; }
+  .ph__h { font-size: 2em; font-weight: 700; line-height: 1.1; letter-spacing: -.03em; transition: font-size .35s; }
+  .ph__p { position: relative; margin-top: .7em; font-size: 1.25em; line-height: 1.5; color: #444; transition: font-size .35s, letter-spacing .35s, word-spacing .35s, line-height .35s, color .35s; }
+  .ph__p mark { background: none; color: inherit; border-radius: .2em; transition: background-color .3s; }
+  .ph__img { position: relative; display: grid; place-items: center; height: 9em; margin-top: 1.1em; border-radius: 1em; overflow: hidden; background: linear-gradient(135deg, #FFB37A, var(--human) 45%, var(--ai)); color: #fff; font-size: 1.1em; font-weight: 600; transition: height .35s; }
+  .ph__img::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 70% 30%, rgba(255,255,255,.5), transparent 40%); }
+  .ph__img span { display: none; position: relative; z-index: 1; padding: .4em .9em; border-radius: 99em; background: rgba(0,0,0,.55); }
+  .ph__cta { display: flex; flex-wrap: wrap; align-items: center; gap: .8em 1em; margin-top: 1.1em; }
+  .ph__btn { display: inline-grid; place-items: center; min-height: 3em; padding: 0 1.4em; border-radius: 99em; background: var(--ai); color: #fff; font-size: 1.15em; font-weight: 600; white-space: nowrap; transition: min-height .35s, padding .35s, box-shadow .35s; }
+  .ph__link { white-space: nowrap; font-size: 1.1em; color: var(--ai); font-weight: 500; text-decoration: none; }
+  .ph__guide { position: absolute; left: 0; right: 0; height: 2.2em; top: 6.2em; background: color-mix(in srgb, #FFD84D 45%, transparent); border-block: 2px solid #E0A800; opacity: 0; transition: opacity .3s; pointer-events: none; }
+  .ph__ar { display: none; }
+  .ph__fab { position: absolute; right: 1.4em; bottom: 1.4em; display: grid; place-items: center; width: 3.6em; height: 3.6em; border-radius: 50%; background: #1F4FD1; box-shadow: 0 .4em 1em rgba(31,79,209,.4); }
+  .ph__fab svg { width: 1.9em; height: 1.9em; }
+  .ph__toast { position: absolute; left: 50%; top: 2.6em; transform: translateX(-50%); white-space: nowrap; z-index: 3; display: inline-flex; align-items: center; gap: .6em; padding: .7em 1.1em; border-radius: 99em; background: #111; color: #fff; font-size: 1.1em; font-weight: 600; box-shadow: 0 .5em 1.4em rgba(0,0,0,.25); transition: opacity .3s, transform .3s; }
+  .ph__toast::before { content: ""; width: .6em; height: .6em; border-radius: 50%; background: var(--nature); }
+  .ph__wave { display: none; align-items: center; gap: .18em; height: 1em; }
+  .ph__wave i { width: .2em; height: 40%; border-radius: .1em; background: #fff; animation: phw 1s ease-in-out infinite; }
+  .ph__wave i:nth-child(2) { animation-delay: .15s; } .ph__wave i:nth-child(3) { animation-delay: .3s; } .ph__wave i:nth-child(4) { animation-delay: .45s; }
+  @keyframes phw { 50% { height: 100%; } }
+
+  /* states */
+  .ph__screen.s-text .ph__h { font-size: 2.6em; }
+  .ph__screen.s-text .ph__p { font-size: 1.65em; line-height: 1.45; }
+  .ph__screen.s-text .ph__img { height: 6em; }
+  .ph__screen.s-contrast { background: #000; color: #fff; }
+  .ph__screen.s-contrast .ph__site { border-color: #fff; }
+  .ph__screen.s-contrast .ph__p { color: #fff; }
+  .ph__screen.s-contrast .ph__btn { background: #FFE600; color: #000; }
+  .ph__screen.s-contrast .ph__link { color: #FFE600; text-decoration: underline; }
+  .ph__screen.s-contrast .ph__img { filter: contrast(1.2) saturate(.7); }
+  .ph__screen.s-dys .ph__p, .ph__screen.s-dys .ph__h { font-family: Verdana, Tahoma, sans-serif; }
+  .ph__screen.s-dys .ph__p { letter-spacing: .04em; word-spacing: .14em; line-height: 1.9; color: #222; }
+  .ph__screen.s-dys .ph__guide { opacity: 1; }
+  .ph__screen.s-read .ph__p mark { background: color-mix(in srgb, var(--ai) 22%, transparent); }
+  .ph__screen.s-read .ph__wave { display: inline-flex; }
+  .ph__screen.s-read .ph__toast::before { display: none; }
+  .ph__screen.s-easy .ph__btn { min-height: 4em; padding: 0 2em; box-shadow: 0 0 0 .25em #fff, 0 0 0 .5em #FF8A00; }
+  .ph__screen.s-easy .ph__link { text-decoration: underline; text-underline-offset: .2em; font-size: 1.3em; }
+  .ph__screen.s-data .ph__img { background: #ECECEF; }
+  .ph__screen.s-data .ph__img::after { display: none; }
+  .ph__screen.s-data .ph__img span { display: block; }
+  .ph__screen.s-ar .ph__en { display: none; }
+  .ph__screen.s-ar .ph__ar { display: block; }
 
   /* Features */
   .feats { display: grid; gap: 12px; }
@@ -222,7 +311,8 @@
   .foot b { color: var(--text); font-weight: 600; }
 
   @media (prefers-reduced-motion: reduce) {
-    .swap, .eyebrow__dot { transition: none; animation: none; }
+    .swap, .eyebrow__dot, .ph__wave i { transition: none; animation: none; }
+    .ph__screen, .ph__screen *, .step { transition: none !important; }
     html { scroll-behavior: auto; }
   }
 </style>
@@ -250,6 +340,8 @@
       <span><b>Padiway</b></span>
     </a>
     <nav class="nav__links" aria-label="Primary">
+      <a href="#why">Why</a>
+      <a href="#see">See it</a>
       <a href="#features">Features</a>
       <a href="#languages">Languages</a>
       <a href="#install">Install</a>
@@ -297,6 +389,75 @@
           </ul>
           <p class="app__note">These switches drive the real toolbar. The round button in the corner has the rest, or press <kbd>Alt</kbd> + <kbd>A</kbd>.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="why" aria-labelledby="why-h">
+    <div class="wrap incl">
+      <div>
+        <h2 class="incl__lead" id="why-h">Built for the people the web leaves out</h2>
+        <div class="incl__body">
+          <p>Disability is part of ordinary life. Most of us will live with one at some point, through age, illness or injury. Eyes get tired, hands shake, reading takes longer.</p>
+          <p>Most of these people live in developing countries, on low-cost phones and prepaid data, in languages that accessibility tools often skip. Padiway is made for them first, and it is free so that no site has a reason to go without it.</p>
+        </div>
+      </div>
+      <div>
+        <ul class="facts4">
+          <li class="fact"><b>1 in 6</b><span>people worldwide live with a significant disability, about 1.3 billion.</span></li>
+          <li class="fact"><b>80%</b><span>of them live in low- and middle-income countries.</span></li>
+          <li class="fact"><b>2.2 billion</b><span>people have a near or distance vision impairment.</span></li>
+          <li class="fact"><b>1 in 6</b><span>people will be 60 or older by 2030.</span></li>
+        </ul>
+        <p class="incl__src">Source: World Health Organization fact sheets on disability, vision and ageing.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="see" aria-labelledby="see-h">
+    <div class="wrap">
+      <header class="section__head">
+        <h2 class="h2" id="see-h">One page, seven ways to read it</h2>
+        <p class="lede">Scroll to see how the same page changes for different people.</p>
+      </header>
+      <div class="story" data-story>
+        <div class="story__phone" aria-hidden="true">
+          <div class="ph">
+            <div class="ph__screen" id="ph">
+              <div class="ph__bar"><span>9:41</span><i></i></div>
+              <div class="ph__en">
+                <div class="ph__site"><span>City Clinic</span><em></em></div>
+                <div class="ph__body">
+                  <p class="ph__h">Book a free check-up</p>
+                  <p class="ph__p"><mark>Open Monday to Saturday, 8 am to 4 pm.</mark> Bring your ID card and any medicine you take.</p>
+                  <div class="ph__guide"></div>
+                  <div class="ph__img"><span>Image paused. Tap to load, 240 KB</span></div>
+                  <div class="ph__cta"><span class="ph__btn">Book now</span><a class="ph__link" tabindex="-1">Opening hours</a></div>
+                </div>
+              </div>
+              <div class="ph__ar" lang="ar" dir="rtl">
+                <div class="ph__site"><span>عيادة المدينة</span><em></em></div>
+                <div class="ph__body">
+                  <p class="ph__h">احجز فحصًا مجانيًا</p>
+                  <p class="ph__p">مفتوحة من الاثنين إلى السبت، من 8 صباحًا حتى 4 مساءً. أحضر بطاقة هويتك وأي دواء تتناوله.</p>
+                  <div class="ph__img"></div>
+                  <div class="ph__cta"><span class="ph__btn">احجز الآن</span><a class="ph__link" tabindex="-1">مواعيد العمل</a></div>
+                </div>
+              </div>
+              <span class="ph__toast"><span class="ph__wave"><i></i><i></i><i></i><i></i></span><span id="ph-toast">Default page</span></span>
+              <span class="ph__fab"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="1.6" fill="#fff" stroke="none"/><path d="M5.5 9l6.5 1.4L18.5 9M12 10.4v4.2m0 0l-3.2 5.4m3.2-5.4l3.2 5.4"/></svg></span>
+            </div>
+          </div>
+        </div>
+        <ol class="story__steps">
+          <li class="step" data-s="s-text" data-t="Bigger text"><span class="step__tag"><i></i>Low vision</span><h3>Text grows, the layout holds</h3><p>Three sizes that work on any site, including ones built in pixels.</p></li>
+          <li class="step" data-s="s-contrast" data-t="High contrast"><span class="step__tag"><i></i>Weak contrast and sun glare</span><h3>Bright text on a dark page</h3><p>High contrast makes words stand out on a dim screen or in bright sunlight.</p></li>
+          <li class="step" data-s="s-dys" data-t="Readable font"><span class="step__tag"><i></i>Dyslexia</span><h3>Room to read, line by line</h3><p>A plain, wide font, more space between letters and lines, and a guide that follows the line you are on.</p></li>
+          <li class="step" data-s="s-read" data-t="Reading aloud"><span class="step__tag"><i></i>Low literacy and tired eyes</span><h3>Tap any text to hear it</h3><p>The phone's own voice reads it, in the text's language. No app to install.</p></li>
+          <li class="step" data-s="s-easy" data-t="Easy mode"><span class="step__tag"><i></i>Shaky hands</span><h3>Bigger targets, clear focus</h3><p>Easy mode makes buttons larger, underlines links and shows where you are.</p></li>
+          <li class="step" data-s="s-data" data-t="Data saver"><span class="step__tag"><i></i>Slow or costly data</span><h3>Images wait until tapped</h3><p>Pages load faster and a prepaid data plan lasts longer.</p></li>
+          <li class="step" data-s="s-ar" data-t="العربية"><span class="step__tag"><i></i>Their own language</span><h3>27 languages, right to left too</h3><p>The toolbar speaks the visitor's language, with a mirrored layout for Arabic, Persian and Urdu.</p></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -503,6 +664,28 @@
     li.appendChild(b); ul.appendChild(li);
   });
   if (pw) sync(pw.state);
+
+  // Phone story: the step nearest the reading line sets the phone's state.
+  (function () {
+    var story = document.querySelector('[data-story]');
+    if (!story) return;
+    var screen = document.getElementById('ph'), toast = document.getElementById('ph-toast');
+    var steps = [].slice.call(story.querySelectorAll('.step')), phone = story.querySelector('.story__phone');
+    var wide = window.matchMedia('(min-width: 900px)'), cur = -2;
+    function pick() {
+      var line = wide.matches ? innerHeight * 0.55 : phone.getBoundingClientRect().bottom + 40;
+      var n = -1;
+      steps.forEach(function (s, i) { if (s.getBoundingClientRect().top < line) n = i; });
+      if (n === cur) return;
+      cur = n;
+      steps.forEach(function (s, i) { s.classList.toggle('is-on', i === n); });
+      screen.className = 'ph__screen' + (n >= 0 ? ' ' + steps[n].dataset.s : '');
+      toast.textContent = n >= 0 ? steps[n].dataset.t : 'Default page';
+    }
+    addEventListener('scroll', pick, { passive: true });
+    addEventListener('resize', pick);
+    pick();
+  })();
 
   // Copy the embed line.
   var copy = document.getElementById('copy');
