@@ -53,7 +53,8 @@ This file tells AI coding agents how to add Padiway to a website. Follow it step
 
 - All 27 languages in one file, with no extra requests: `https://cdn.jsdelivr.net/gh/erdiprtm/padiway@v0.1.0/dist/padiway.all.min.js`
 - Self-hosting: copy the `dist` folder from the repository to the site and point the script tag at it.
-- An npm package and React component are in the repository but not yet on npm. Use the script tag for now.
+- npm, for projects that bundle their own JavaScript: `npm install padiway`, then call `new Padiway({ position: 'left' })` once on the client (`import { Padiway } from 'padiway'`). Prefer the script tag unless the project already avoids third-party script tags.
+- React: `import { PadiwayToolbar } from 'padiway/react'` and render `<PadiwayToolbar />` once in the root layout, as a client component.
 
 ## Links
 

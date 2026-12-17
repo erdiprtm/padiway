@@ -19,7 +19,7 @@ One line, anywhere in your page:
 
 Or self-host: copy `dist/padiway.min.js` and the `dist/i18n/` folder to your server.
 
-With npm (after the npm release):
+With npm ([padiway on npm](https://www.npmjs.com/package/padiway)):
 
 ```bash
 npm i padiway
