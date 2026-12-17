@@ -1,0 +1,69 @@
+{
+  "name": "padiway",
+  "version": "0.1.0",
+  "description": "Free, open-source accessibility toolbar built for low-end phones, slow networks and local languages.",
+  "license": "MIT",
+  "author": "Erdi Pratama",
+  "homepage": "https://github.com/erdiprtm/padiway#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/erdiprtm/padiway.git"
+  },
+  "bugs": {
+    "url": "https://github.com/erdiprtm/padiway/issues"
+  },
+  "keywords": [
+    "accessibility",
+    "a11y",
+    "toolbar",
+    "widget",
+    "wcag",
+    "read-aloud",
+    "rtl",
+    "i18n",
+    "low-bandwidth"
+  ],
+  "type": "module",
+  "main": "dist/padiway.esm.js",
+  "module": "dist/padiway.esm.js",
+  "types": "dist/types/index.d.ts",
+  "browser": "dist/padiway.min.js",
+  "unpkg": "dist/padiway.min.js",
+  "jsdelivr": "dist/padiway.min.js",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/padiway.esm.js"
+    },
+    "./react": {
+      "types": "./dist/types/react.d.ts",
+      "import": "./dist/react.js"
+    },
+    "./min": "./dist/padiway.min.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "./dist/padiway.min.js"
+  ],
+  "peerDependencies": {
+    "react": ">=17"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build": "node build.mjs && tsc -p tsconfig.json",
+    "dev": "python3 -m http.server 4455"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Padiway demo · free, open-source accessibility toolbar</title>
+<meta name="description" content="Padiway is a free, open-source accessibility toolbar built for low-end phones, slow networks and local languages.">
+<style>
+  :root { --ink:#16202a; --muted:#4b5866; --brand:#1f4fd1; --line:#dde3ea; --bg:#f7f9fb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Tahoma,"Noto Sans Arabic",sans-serif; color:var(--ink); background:#fff; }
+  header, main, footer { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:18px; padding-bottom:18px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  .logo { font-weight:800; font-size:20px; color:var(--ink); text-decoration:none; }
+  .logo span { color:var(--brand); }
+  nav a { margin-inline-start:14px; color:var(--brand); }
+  nav a[aria-current="page"] { font-weight:700; color:var(--ink); }
+  h1 { font-size: clamp(28px, 5vw, 40px); line-height:1.15; margin:28px 0 10px; }
+  .lead { font-size:18px; color:var(--muted); margin:0 0 18px; }
+  .cta { display:inline-block; padding:12px 18px; border-radius:10px; background:var(--brand); color:#fff; text-decoration:none; font-weight:700; }
+  pre { background:#0f1720; color:#e6edf3; padding:14px 16px; border-radius:10px; overflow:auto; font-size:14px; direction:ltr; text-align:left; }
+  figure { margin:20px 0; }
+  figure img { width:100%; height:auto; border-radius:12px; display:block; }
+  figcaption { font-size:14px; color:var(--muted); margin-top:6px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+  .card { border:1px solid var(--line); border-radius:12px; padding:14px 16px; background:var(--bg); }
+  .card h3 { margin:0 0 4px; font-size:17px; }
+  .card p { margin:0; color:var(--muted); font-size:15px; }
+  .fade { animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity:.55; } }
+  form { display:grid; gap:10px; max-width:420px; }
+  label { font-weight:600; }
+  input, select { padding:8px 10px; border:1px solid #9aa7b5; border-radius:8px; font:inherit; }
+  button.send { padding:10px 16px; border:0; border-radius:8px; background:var(--ink); color:#fff; font:inherit; font-weight:700; }
+  footer { border-top:1px solid var(--line); margin-top:40px; padding-top:18px; padding-bottom:40px; color:var(--muted); font-size:14px; }
+  .tip { background:#fff8e1; border:1px solid #f3d27a; border-radius:10px; padding:10px 14px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="./">Padi<span>way</span></a>
+  <nav aria-label="Language">
+    <a href="?lang=en" data-l="en">English</a>
+    <a href="?lang=id" data-l="id">Indonesia</a>
+    <a href="?lang=ar" data-l="ar">العربية</a>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- English -->
+  <article lang="en" data-l="en">
+    <h1>A free accessibility toolbar for the whole web</h1>
+    <p class="lead">Padiway is open source and light. It is built for cheap phones, slow networks and local languages.</p>
+    <p class="tip">Try it: tap the round button in the corner, or press <kbd>Alt</kbd> + <kbd>A</kbd>.</p>
+    <h2>Add it with one line</h2>
+<pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/padiway" data-lang="en"&gt;&lt;/script&gt;</code></pre>
+    <h2>What visitors can do</h2>
+    <div class="cards">
+      <div class="card"><h3>Bigger text</h3><p>Three sizes. Works on sites built in px, em or rem.</p></div>
+      <div class="card"><h3>Read aloud</h3><p>Tap any text to hear it, using the voices already on the phone.</p></div>
+      <div class="card"><h3>Easy mode</h3><p>Bigger buttons and underlined links for people new to the web.</p></div>
+      <div class="card fade"><h3>Data saver</h3><p>Images load only when tapped. Saves mobile data.</p></div>
+    </div>
+    <h2>A village cooperative goes solar</h2>
+    <figure><img src="img/p1.svg" width="800" height="450" alt="Solar panels on a cooperative roof under the sun"><figcaption>Rooftop panels on the cooperative office.</figcaption></figure>
+    <p>The members of the cooperative agreed to install twenty kilowatts of solar panels on their office roof. The power runs a rice mill during the day. Electricity bills went down in the first month.</p>
+    <h3>What they learned</h3>
+    <ul>
+      <li>Check the roof before you buy panels.</li>
+      <li>Use the power during the day, when the sun is out.</li>
+      <li>Keep a simple log of the meter every week.</li>
+    </ul>
+    <figure><img src="img/p2.svg" width="800" height="450" alt="A rice mill running on solar power"><figcaption>The rice mill now runs on solar during the day.</figcaption></figure>
+    <h2>Ask a question</h2>
+    <form onsubmit="event.preventDefault(); this.querySelector('output').textContent='Thanks! (demo only)';">
+      <label for="n-en">Your name</label><input id="n-en" name="name" autocomplete="name">
+      <label for="c-en">Country</label><select id="c-en"><option>Indonesia</option><option>India</option><option>Egypt</option><option>Other</option></select>
+      <button class="send" type="submit">Send</button><output></output>
+    </form>
+  </article>
+
+  <!-- Bahasa Indonesia -->
+  <article lang="id" data-l="id" hidden>
+    <h1>Toolbar aksesibilitas gratis untuk semua situs</h1>
+    <p class="lead">Padiway open source dan ringan. Dibuat untuk HP murah, sinyal lemah, dan bahasa lokal.</p>
+    <p class="tip">Coba: ketuk tombol bulat di pojok, atau tekan <kbd>Alt</kbd> + <kbd>A</kbd>.</p>
+    <h2>Pasang dengan satu baris</h2>
+<pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/padiway" data-lang="id"&gt;&lt;/script&gt;</code></pre>
+    <h2>Yang bisa dilakukan pengunjung</h2>
+    <div class="cards">
+      <div class="card"><h3>Huruf lebih besar</h3><p>Tiga ukuran. Jalan di situs yang pakai px, em, atau rem.</p></div>
+      <div class="card"><h3>Bacakan</h3><p>Ketuk teks mana saja untuk mendengarnya, pakai suara yang sudah ada di HP.</p></div>
+      <div class="card"><h3>Mode mudah</h3><p>Tombol lebih besar dan tautan bergaris bawah untuk yang baru pakai internet.</p></div>
+      <div class="card fade"><h3>Hemat data</h3><p>Gambar baru dimuat kalau diketuk. Kuota lebih hemat.</p></div>
+    </div>
+    <h2>Koperasi desa pasang PLTS atap</h2>
+    <figure><img src="img/p1.svg" width="800" height="450" alt="Panel surya di atap kantor koperasi di bawah matahari"><figcaption>Panel surya di atap kantor koperasi.</figcaption></figure>
+    <p>Anggota koperasi sepakat memasang panel surya dua puluh kilowatt di atap kantor. Listriknya dipakai untuk penggilingan padi di siang hari. Tagihan listrik turun sejak bulan pertama.</p>
+    <h3>Pelajaran dari mereka</h3>
+    <ul>
+      <li>Cek kondisi atap sebelum membeli panel.</li>
+      <li>Pakai listrik di siang hari, saat matahari bersinar.</li>
+      <li>Catat angka meteran setiap minggu.</li>
+    </ul>
+    <figure><img src="img/p2.svg" width="800" height="450" alt="Penggilingan padi yang memakai listrik tenaga surya"><figcaption>Penggilingan padi kini memakai tenaga surya di siang hari.</figcaption></figure>
+    <h2>Kirim pertanyaan</h2>
+    <form onsubmit="event.preventDefault(); this.querySelector('output').textContent='Terima kasih! (hanya demo)';">
+      <label for="n-id">Nama</label><input id="n-id" name="name" autocomplete="name">
+      <label for="c-id">Negara</label><select id="c-id"><option>Indonesia</option><option>India</option><option>Mesir</option><option>Lainnya</option></select>
+      <button class="send" type="submit">Kirim</button><output></output>
+    </form>
+  </article>
+
+  <!-- Arabic -->
+  <article lang="ar" dir="rtl" data-l="ar" hidden>
+    <h1>شريط أدوات مجاني لإمكانية الوصول لكل المواقع</h1>
+    <p class="lead">Padiway مفتوح المصدر وخفيف. صُمّم للهواتف الرخيصة والشبكات البطيئة واللغات المحلية.</p>
+    <p class="tip">جرّبه: انقر على الزر الدائري في الزاوية، أو اضغط <kbd>Alt</kbd> + <kbd>A</kbd>.</p>
+    <h2>أضفه بسطر واحد</h2>
+<pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/padiway" data-lang="ar"&gt;&lt;/script&gt;</code></pre>
+    <h2>ما يمكن للزوار فعله</h2>
+    <div class="cards">
+      <div class="card"><h3>نص أكبر</h3><p>ثلاثة أحجام، تعمل مع أي موقع.</p></div>
+      <div class="card"><h3>القراءة بصوت عالٍ</h3><p>انقر على أي نص لسماعه بالأصوات الموجودة في الهاتف.</p></div>
+      <div class="card"><h3>الوضع السهل</h3><p>أزرار أكبر وروابط مسطّرة للمستخدمين الجدد.</p></div>
+      <div class="card fade"><h3>توفير البيانات</h3><p>تُحمّل الصور عند النقر عليها فقط.</p></div>
+    </div>
+    <h2>تعاونية قروية تستخدم الطاقة الشمسية</h2>
+    <figure><img src="img/p1.svg" width="800" height="450" alt="ألواح شمسية على سطح مكتب التعاونية"><figcaption>ألواح شمسية على سطح مكتب التعاونية.</figcaption></figure>
+    <p>اتفق أعضاء التعاونية على تركيب عشرين كيلوواط من الألواح الشمسية على سطح مكتبهم. تشغّل الكهرباء مطحنة الأرز خلال النهار. انخفضت فواتير الكهرباء منذ الشهر الأول.</p>
+    <h3>ما تعلّموه</h3>
+    <ul>
+      <li>افحص السطح قبل شراء الألواح.</li>
+      <li>استخدم الكهرباء نهارًا عندما تكون الشمس مشرقة.</li>
+      <li>سجّل قراءة العداد كل أسبوع.</li>
+    </ul>
+    <figure><img src="img/p2.svg" width="800" height="450" alt="مطحنة أرز تعمل بالطاقة الشمسية"><figcaption>مطحنة الأرز تعمل الآن بالطاقة الشمسية نهارًا.</figcaption></figure>
+    <h2>اطرح سؤالًا</h2>
+    <form onsubmit="event.preventDefault(); this.querySelector('output').textContent='شكرًا! (عرض تجريبي فقط)';">
+      <label for="n-ar">الاسم</label><input id="n-ar" name="name" autocomplete="name">
+      <label for="c-ar">الدولة</label><select id="c-ar"><option>إندونيسيا</option><option>الهند</option><option>مصر</option><option>أخرى</option></select>
+      <button class="send" type="submit">إرسال</button><output></output>
+    </form>
+  </article>
+</main>
+
+<footer>
+  <p>Padiway · MIT license · <a href="https://github.com/erdiprtm/padiway">GitHub</a>. Padiway helps visitors adjust a page. It does not make a site compliant by itself; fix issues in your code too.</p>
+</footer>
+
+<script src="../dist/padiway.min.js" data-auto="false"></script>
+<script>
+  (function () {
+    var lang = new URLSearchParams(location.search).get('lang') || 'en';
+    if (['en', 'id', 'ar'].indexOf(lang) < 0) lang = 'en';
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('article[data-l]').forEach(function (a) { a.hidden = a.dataset.l !== lang; });
+    document.querySelectorAll('nav a[data-l]').forEach(function (a) { if (a.dataset.l === lang) a.setAttribute('aria-current', 'page'); });
+    var pw = new Padiway({ lang: lang, position: lang === 'ar' ? 'left' : 'right' });
+    window.padiway = pw;
+    if (pw.state.lang !== lang) pw.set('lang', lang);
+  })();
+</script>
+</body>
+</html>
