@@ -32,7 +32,10 @@ This file tells AI coding agents how to add Padiway to a website. Follow it step
    <Script src="https://cdn.jsdelivr.net/gh/erdiprtm/padiway@v0.1.0/dist/padiway.min.js" strategy="afterInteractive" />
    ```
 
-3. Set the toolbar language to match the site. Read the `lang` attribute on `<html>`, or the main content language, and add `data-lang` with one of these codes: en, ar, id, ms, fil, vi, th, jv, su, hi, bn, ur, fa, tr, sw, zh, ja, ko, es, pt, fr, de, it, nl, pl, ru, uk. Leave it out if the site is in English.
+3. Language: usually leave `data-lang` out. Padiway reads the page's `<html lang>` first (region codes like `pt-BR` or `pt_BR` are fine), then the visitor's browser languages, and falls back to English. This also follows multi-language sites page by page.
+   - Make sure `<html lang>` is set correctly. If it is missing, add it in the same layout (for example `lang="{{ str_replace('_', '-', app()->getLocale()) }}"` in Laravel).
+   - Add `data-lang` only to force one language, using one of these codes: en, ar, id, ms, fil, vi, th, jv, su, hi, bn, ur, fa, tr, sw, zh, ja, ko, es, pt, fr, de, it, nl, pl, ru, uk.
+   - If Padiway is already installed with a hard-coded `data-lang` on a site whose language changes per page, remove `data-lang` instead of changing it.
 4. Optional, only if it fits the site:
    - `data-position="left"` when a chat widget or other button already sits in the bottom-right corner.
    - `data-color="#hex"` to match the site's primary brand color. Pick a color with at least 4.5:1 contrast against white.
