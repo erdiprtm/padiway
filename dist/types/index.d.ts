@@ -1,4 +1,4 @@
-import en from './i18n/en.json';
+import { en } from './i18n';
 type Dict = typeof en;
 type Contrast = 'off' | 'high' | 'dark' | 'light';
 export interface State {
@@ -11,6 +11,9 @@ export interface State {
     guide: boolean;
     dataSaver: boolean;
     reading: boolean;
+    cursor: boolean;
+    saturation: number;
+    align: boolean;
     rate: number;
     lang: string;
 }
@@ -24,6 +27,8 @@ export interface Options {
     skipLink?: boolean;
     storageKey?: string;
 }
+export declare function setI18nBase(url: string): void;
+export declare function loadLanguage(code: string): Promise<void>;
 export declare class Padiway {
     state: State;
     opts: Required<Omit<Options, 'trigger' | 'lang'>> & Pick<Options, 'trigger' | 'lang'>;
@@ -47,11 +52,14 @@ export declare class Padiway {
     reset(): void;
     destroy(): void;
     static addLanguage(code: string, dict: Partial<Dict>, name?: string): void;
+    static get languages(): string[];
+    setLanguage(code: string): Promise<void>;
     private get panel();
     private get trigger();
     private on;
     private mount;
     private render;
+    private profileOn;
     private headings;
     private outlineHtml;
     private onUiClick;

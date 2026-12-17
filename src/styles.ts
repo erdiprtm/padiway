@@ -15,6 +15,12 @@ html.pw-easy body button,html.pw-easy body [role="button"],html.pw-easy body sel
 html.pw-easy body input[type="checkbox"],html.pw-easy body input[type="radio"]{width:24px!important;height:24px!important}
 html.pw-easy body :focus-visible,html.pw-easy body :focus{outline:3px solid #ff8a00!important;outline-offset:2px!important}
 html.pw-motion *,html.pw-motion *::before,html.pw-motion *::after{animation-duration:0s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}
+html.pw-cursor body,html.pw-cursor body *:not(#padiway-root){cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 24 24'%3E%3Cpath d='M5 3l14 8-6 1.5L10 19z' fill='%23000' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E") 4 2,auto!important}
+html.pw-align body *:not(#padiway-root){text-align:start!important}
+html.pw-sat-1{filter:saturate(.35)}
+html.pw-sat-2{filter:grayscale(1)}
+html.pw-contrast-dark.pw-sat-1{filter:invert(1) hue-rotate(180deg) saturate(.35)!important}
+html.pw-contrast-dark.pw-sat-2{filter:invert(1) hue-rotate(180deg) grayscale(1)!important}
 html.pw-data body *:not(#padiway-root){background-image:none!important}
 html.pw-reading body *:not(#padiway-root){cursor:help}
 .pw-speaking{outline:3px solid #ff8a00!important;outline-offset:2px!important;background-color:rgba(255,200,0,.25)!important}
@@ -40,6 +46,7 @@ export const UI_CSS = `
 .body{padding:12px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:6px;min-height:84px;padding:10px 12px;border:2px solid #d6dae1;border-radius:12px;background:#f7f8fa;color:#14181f;font:inherit;font-size:15px;font-weight:600;text-align:start;cursor:pointer}
+.btn[aria-pressed="true"]{border-color:var(--pw-color,#1f4fd1);background:#eaf0ff}
 .tile[aria-pressed="true"]{border-color:var(--pw-color,#1f4fd1);background:#eaf0ff}
 .tile small{font-size:12px;font-weight:500;color:#4a5160}
 .dots{display:flex;gap:4px}.dots i{width:16px;height:4px;border-radius:2px;background:#cfd4dc}.dots i.on{background:var(--pw-color,#1f4fd1)}

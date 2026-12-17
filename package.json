@@ -46,9 +46,6 @@
     "README.md",
     "LICENSE"
   ],
-  "sideEffects": [
-    "./dist/padiway.min.js"
-  ],
   "peerDependencies": {
     "react": ">=17"
   },

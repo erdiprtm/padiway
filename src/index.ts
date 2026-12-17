@@ -1,7 +1,7 @@
 import { PAGE_CSS, UI_CSS } from './styles';
-import en from './i18n/en.json';
-import id from './i18n/id.json';
-import ar from './i18n/ar.json';
+import { LANGS as BUILTIN, NAMES, ALL, en } from './i18n';
+
+declare const __VERSION__: string;
 
 type Dict = typeof en;
 type Contrast = 'off' | 'high' | 'dark' | 'light';
@@ -16,6 +16,9 @@ export interface State {
   guide: boolean;
   dataSaver: boolean;
   reading: boolean;
+  cursor: boolean;
+  saturation: number; // 0 off, 1 low, 2 gray
+  align: boolean;
   rate: number;
   lang: string;
 }
@@ -31,18 +34,32 @@ export interface Options {
   storageKey?: string;
 }
 
-const LANGS: Record<string, Dict> = { en, id, ar };
-const LANG_NAMES: Record<string, string> = { en: 'English', id: 'Bahasa Indonesia', ar: 'العربية' };
+const LANGS: Record<string, Dict> = { ...(BUILTIN as Record<string, Dict>) };
 const RTL = new Set(['ar', 'fa', 'ur', 'he']);
 const SCALES = [1, 1.15, 1.3, 1.5];
 const CONTRASTS: Contrast[] = ['off', 'high', 'dark', 'light'];
 const RATES = [0.8, 1, 1.25];
 const ROOT_ID = 'padiway-root';
 const REPO = 'https://github.com/erdiprtm/padiway';
+// Where on-demand language files live. Set from the script tag's src; npm users fall back to jsDelivr.
+let i18nBase = `https://cdn.jsdelivr.net/npm/padiway@${typeof __VERSION__ === 'string' ? __VERSION__ : 'latest'}/dist/i18n/`;
+export function setI18nBase(url: string) { i18nBase = url.endsWith('/') ? url : url + '/'; }
+const pending: Record<string, Promise<void>> = {};
+export function loadLanguage(code: string): Promise<void> {
+  if (LANGS[code] || !ALL.includes(code)) return Promise.resolve();
+  (window as unknown as { Padiway?: unknown }).Padiway ||= Padiway;
+  return (pending[code] ||= new Promise<void>((res) => {
+    const sc = document.createElement('script');
+    sc.src = `${i18nBase}${code}.js`;
+    sc.async = true;
+    sc.onload = sc.onerror = () => res();
+    document.head.appendChild(sc);
+  }));
+}
 
 const DEFAULTS: State = {
   textSize: 0, spacing: 0, contrast: 'off', easy: false, font: false, motion: false,
-  guide: false, dataSaver: false, reading: false, rate: 1, lang: '',
+  guide: false, dataSaver: false, reading: false, cursor: false, saturation: 0, align: false, rate: 1, lang: '',
 };
 
 const ICONS: Record<string, string> = {
@@ -57,18 +74,33 @@ const ICONS: Record<string, string> = {
   data: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6M4 4l16 16"/>',
   read: '<path d="M4 9v6h4l5 4V5L8 9H4zM16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/>',
   outline: '<path d="M4 6h16M8 12h12M12 18h8"/>',
+  cursor: '<path d="M5 3l14 8-6 1.5L10 19z"/>',
+  sat: '<path d="M12 3s6 7 6 11a6 6 0 01-12 0c0-4 6-11 6-11z"/>',
+  align: '<path d="M4 6h16M4 10h10M4 14h16M4 18h10"/>',
+};
+
+// Presets: one tap sets several options for a common need.
+const PROFILES: Record<string, Partial<State>> = {
+  pLowVision: { textSize: 2, contrast: 'high', easy: true, cursor: true },
+  pSenior: { textSize: 1, spacing: 1, easy: true, motion: true },
+  pReading: { font: true, spacing: 2, align: true, guide: true },
+  pMotion: { motion: true, saturation: 1 },
 };
 
 function icon(name: string, cls = 'ico') {
   return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[name]}</svg>`;
 }
 
+function normLang(c: string) {
+  const k = c.toLowerCase().split(/[-_]/)[0];
+  return k === 'tl' ? 'fil' : k === 'in' ? 'id' : k;
+}
 function pickLang(wanted?: string): string {
   const cands = [wanted, document.documentElement.lang, ...(navigator.languages || [navigator.language])];
   for (const c of cands) {
     if (!c) continue;
-    const k = c.toLowerCase().split('-')[0];
-    if (LANGS[k]) return k;
+    const k = normLang(c);
+    if (LANGS[k] || ALL.includes(k)) return k;
   }
   return 'en';
 }
@@ -98,6 +130,7 @@ export class Padiway {
     if (!this.state.lang) this.state.lang = pickLang(options.lang);
     this.mount();
     this.applyAll();
+    if (!LANGS[this.state.lang]) loadLanguage(this.state.lang).then(() => this.render());
   }
 
   // ---------- storage ----------
@@ -129,8 +162,12 @@ export class Padiway {
     document.querySelector('.pw-skip')?.remove();
   }
   static addLanguage(code: string, dict: Partial<Dict>, name?: string) {
-    LANGS[code] = { ...en, ...dict } as Dict;
-    if (name) LANG_NAMES[code] = name;
+    LANGS[code] = { ...en, ...dict, _name: name || dict._name || code } as Dict;
+  }
+  static get languages() { return [...new Set([...ALL, ...Object.keys(LANGS)])]; }
+  async setLanguage(code: string) {
+    await loadLanguage(code);
+    this.set('lang', LANGS[code] ? code : 'en');
   }
 
   // ---------- mount ----------
@@ -160,7 +197,7 @@ export class Padiway {
     this.on(this.root, 'click', (e) => this.onUiClick(e as MouseEvent));
     this.on(this.root, 'change', (e) => {
       const el = e.target as HTMLSelectElement;
-      if (el.name === 'lang') { this.set('lang', el.value); this.panel.hidden = false; (this.root.querySelector('select') as HTMLElement)?.focus(); }
+      if (el.name === 'lang') this.setLanguage(el.value).then(() => { this.panel.hidden = false; (this.root.querySelector('select') as HTMLElement)?.focus(); });
     });
     this.on(this.root, 'keydown', (e) => { if ((e as KeyboardEvent).key === 'Escape' && !this.panel.hidden) this.close(); });
     this.on(document, 'keydown', (e) => {
@@ -206,7 +243,8 @@ export class Padiway {
   <div class="panel ${side}" id="pw-panel" role="dialog" aria-labelledby="pw-title" ${wasOpen ? '' : 'hidden'}>
     <div class="head"><h2 id="pw-title">${esc(t.title)}</h2><button type="button" class="x" data-act="close" aria-label="${esc(t.close)}">×</button></div>
     <div class="body">
-      <div class="grid">
+      <div class="sec" style="margin-top:0"><h3>${esc(t.profiles)}</h3><div class="grid">${Object.keys(PROFILES).map((k) => `<button type="button" class="btn" data-act="profile" data-p="${k}" aria-pressed="${this.profileOn(k)}">${esc((t as Record<string, string>)[k])}</button>`).join('')}</div></div>
+      <div class="grid" style="margin-top:12px">
         ${tile('textSize', 'text', t.textSize, s.textSize > 0, dots(s.textSize, 3) + `<span class="sr">${esc(t.level)} ${s.textSize}/3</span>`)}
         ${tile('spacing', 'spacing', t.spacing, s.spacing > 0, dots(s.spacing, 2) + `<span class="sr">${esc(t.level)} ${s.spacing}/2</span>`)}
         ${tile('contrast', 'contrast', t.contrast, s.contrast !== 'off', `<br><small>${esc(contrastName)}</small>`)}
@@ -216,6 +254,9 @@ export class Padiway {
         ${tile('font', 'font', t.font, s.font)}
         ${tile('motion', 'motion', t.motion, s.motion)}
         ${tile('guide', 'guide', t.guide, s.guide)}
+        ${tile('cursor', 'cursor', t.cursor, s.cursor)}
+        ${tile('saturation', 'sat', t.saturation, s.saturation > 0, `<br><small>${esc([t.contrastOff, t.satLow, t.satGray][s.saturation])}</small>`)}
+        ${tile('align', 'align', t.align, s.align)}
       </div>
       <div class="row">
         <button type="button" class="btn primary" data-act="readPage">${esc(this.speaking ? t.stop : t.readPage)}</button>
@@ -228,7 +269,7 @@ export class Padiway {
       </div>
       <div class="sec row" style="align-items:center">
         <label for="pw-lang" style="font-weight:600">${esc(t.language)}</label>
-        <select id="pw-lang" name="lang">${Object.keys(LANGS).map((k) => `<option value="${k}" ${k === s.lang ? 'selected' : ''}>${esc(LANG_NAMES[k] || k)}</option>`).join('')}</select>
+        <select id="pw-lang" name="lang">${Padiway.languages.map((k) => `<option value="${k}" ${k === s.lang ? 'selected' : ''}>${esc(LANGS[k]?._name || NAMES[k] || k)}</option>`).join('')}</select>
       </div>
       <div class="row"><button type="button" class="btn" data-act="reset">${esc(t.reset)}</button></div>
     </div>
@@ -236,6 +277,11 @@ export class Padiway {
   </div>
 </div>`;
     if (focusedAct) (this.root.querySelector(`[data-act="${focusedAct}"]`) as HTMLElement)?.focus();
+  }
+
+  private profileOn(k: string) {
+    const p = PROFILES[k] as Record<string, unknown>;
+    return Object.keys(p).every((key) => (this.state as unknown as Record<string, unknown>)[key] === p[key]);
   }
 
   private headings: HTMLElement[] = [];
@@ -255,7 +301,16 @@ export class Padiway {
       case 'textSize': return this.set('textSize', (s.textSize + 1) % 4);
       case 'spacing': return this.set('spacing', (s.spacing + 1) % 3);
       case 'contrast': return this.set('contrast', CONTRASTS[(CONTRASTS.indexOf(s.contrast) + 1) % CONTRASTS.length]);
-      case 'easy': case 'font': case 'motion': case 'guide': case 'dataSaver': case 'reading': {
+      case 'saturation': return this.set('saturation', (s.saturation + 1) % 3);
+      case 'profile': {
+        const p = PROFILES[btn.dataset.p!];
+        if (!p) return;
+        const on = this.profileOn(btn.dataset.p!);
+        const next = on ? { ...DEFAULTS, lang: s.lang, rate: s.rate } : { ...s, ...p };
+        this.state = next as State; this.save(); this.applyAll(); this.render();
+        return;
+      }
+      case 'easy': case 'font': case 'motion': case 'guide': case 'dataSaver': case 'reading': case 'cursor': case 'align': {
         const k = btn.dataset.act as 'easy';
         if (k === ('reading' as string) && s.reading) this.stopSpeech();
         return this.set(k, !s[k]);
@@ -287,6 +342,10 @@ export class Padiway {
     toggle('pw-motion', s.motion);
     toggle('pw-data', s.dataSaver);
     toggle('pw-reading', s.reading);
+    toggle('pw-cursor', s.cursor);
+    toggle('pw-align', s.align);
+    toggle('pw-sat-1', s.saturation === 1);
+    toggle('pw-sat-2', s.saturation === 2);
     if (s.motion) document.querySelectorAll('video').forEach((v) => { if (v.autoplay || !v.paused) v.pause(); });
     this.applyTextSize();
     this.applyDataSaver();
@@ -394,7 +453,7 @@ export class Padiway {
     const voices = speechSynthesis.getVoices();
     const base = lang.toLowerCase().split('-')[0];
     // Android often reports Indonesian as "in-ID"
-    const alias = base === 'id' ? ['id', 'in'] : base === 'he' ? ['he', 'iw'] : [base];
+    const alias = ({ id: ['id', 'in'], he: ['he', 'iw'], fil: ['fil', 'tl'], tl: ['fil', 'tl'], jv: ['jv', 'jw'] } as Record<string, string[]>)[base] || [base];
     return voices.find((v) => alias.includes(v.lang.toLowerCase().split(/[-_]/)[0])) || (voices.length ? null : undefined);
   }
 
