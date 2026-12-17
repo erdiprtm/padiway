@@ -12,7 +12,9 @@ const EXTRA = ALL.filter((c) => !CORE.includes(c));
 // Default build: en, id, ar bundled; other languages load on demand from dist/i18n/ (about 1 KB each).
 await build({ ...common, entryPoints: ['src/auto.ts'], format: 'iife', outfile: 'dist/padiway.min.js' });
 await build({ ...common, entryPoints: ['src/index.ts'], format: 'esm', outfile: 'dist/padiway.esm.js' });
-await build({ ...common, entryPoints: ['src/react.ts'], format: 'esm', outfile: 'dist/react.js', external: ['react'] });
+// React wrapper reuses padiway.esm.js instead of bundling a second copy of the core.
+const coreExternal = { name: 'core-external', setup(b) { b.onResolve({ filter: /^\.\/index$/ }, () => ({ path: './padiway.esm.js', external: true })); } };
+await build({ ...common, entryPoints: ['src/react.ts'], format: 'esm', outfile: 'dist/react.js', external: ['react'], plugins: [coreExternal] });
 
 // One small file per extra language: registers itself with window.Padiway.
 for (const c of EXTRA) {

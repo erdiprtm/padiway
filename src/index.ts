@@ -116,6 +116,7 @@ export class Padiway {
   private sizeOrig = new Map<HTMLElement, { fs: string; lh: string }>();
   private observer?: MutationObserver;
   private mutTimer = 0;
+  private destroyed = false;
   private speaking: HTMLElement | null = null;
   private lastFocus: HTMLElement | null = null;
   private listeners: Array<() => void> = [];
@@ -126,7 +127,12 @@ export class Padiway {
       storageKey: 'padiway',
       ...(Object.fromEntries(Object.entries(options).filter(([, v]) => v !== undefined)) as Options),
     };
-    this.state = { ...DEFAULTS, ...this.load() };
+    const o = this.opts;
+    if (!['left', 'right', 'none'].includes(o.position)) o.position = 'right';
+    if (typeof CSS !== 'undefined' && CSS.supports && !CSS.supports('color', o.color)) o.color = '#1f4fd1';
+    o.offsetX = Number.isFinite(+o.offsetX) ? +o.offsetX : 20;
+    o.offsetY = Number.isFinite(+o.offsetY) ? +o.offsetY : 20;
+    this.state = this.clean(this.load());
     if (!this.state.lang) this.state.lang = pickLang(options.lang);
     this.mount();
     this.applyAll();
@@ -136,6 +142,19 @@ export class Padiway {
   // ---------- storage ----------
   private load(): Partial<State> {
     try { return JSON.parse(localStorage.getItem(this.opts.storageKey) || '{}'); } catch { return {}; }
+  }
+  // Never trust stored values: keep only known keys with valid values.
+  private clean(raw: Partial<State>): State {
+    const s = { ...DEFAULTS };
+    const int = (v: unknown, max: number) => (Number.isInteger(v) && (v as number) >= 0 && (v as number) <= max ? (v as number) : 0);
+    s.textSize = int(raw.textSize, 3);
+    s.spacing = int(raw.spacing, 2);
+    s.saturation = int(raw.saturation, 2);
+    s.contrast = CONTRASTS.includes(raw.contrast as Contrast) ? (raw.contrast as Contrast) : 'off';
+    s.rate = RATES.includes(raw.rate as number) ? (raw.rate as number) : 1;
+    for (const k of ['easy', 'font', 'motion', 'guide', 'dataSaver', 'reading', 'cursor', 'align'] as const) s[k] = raw[k] === true;
+    s.lang = typeof raw.lang === 'string' && (ALL.includes(raw.lang) || LANGS[raw.lang]) ? raw.lang : '';
+    return s;
   }
   private save() {
     try { localStorage.setItem(this.opts.storageKey, JSON.stringify(this.state)); } catch { /* private mode */ }
@@ -149,12 +168,30 @@ export class Padiway {
     this.applyAll();
     this.render();
   }
-  open() { this.panel.hidden = false; this.trigger?.setAttribute('aria-expanded', 'true'); this.lastFocus = document.activeElement as HTMLElement; (this.panel.querySelector('.x') as HTMLElement)?.focus(); }
-  close() { this.panel.hidden = true; this.trigger?.setAttribute('aria-expanded', 'false'); (this.lastFocus || this.trigger)?.focus?.(); }
+  open() {
+    this.lastFocus = document.activeElement as HTMLElement;
+    this.render(); // refresh the page outline
+    this.panel.hidden = false;
+    this.setExpanded(true);
+    (this.panel.querySelector('.x') as HTMLElement)?.focus();
+  }
+  close() { this.panel.hidden = true; this.setExpanded(false); (this.lastFocus || this.trigger)?.focus?.(); }
+  private setExpanded(on: boolean) {
+    this.trigger?.setAttribute('aria-expanded', String(on));
+    if (this.opts.trigger) document.querySelectorAll(this.opts.trigger).forEach((el) => el.setAttribute('aria-expanded', String(on)));
+  }
   toggle() { this.panel.hidden ? this.open() : this.close(); }
   reset() { const lang = this.state.lang; this.stopSpeech(); this.state = { ...DEFAULTS, lang }; this.save(); this.applyAll(); this.render(); }
+  // Removes the toolbar and undoes its page changes, but keeps the visitor's saved settings.
   destroy() {
-    this.reset();
+    this.destroyed = true;
+    clearTimeout(this.mutTimer);
+    this.observer?.disconnect();
+    this.stopSpeech();
+    const saved = this.state;
+    this.state = { ...DEFAULTS, lang: saved.lang };
+    this.applyAll();
+    this.state = saved;
     this.listeners.forEach((off) => off());
     this.observer?.disconnect();
     this.host.remove();
@@ -203,7 +240,10 @@ export class Padiway {
     this.on(document, 'keydown', (e) => {
       const k = e as KeyboardEvent;
       if (k.key === 'Escape' && this.speaking) this.stopSpeech();
-      if (k.altKey && k.code === 'KeyA') { k.preventDefault(); this.toggle(); }
+      // Alt+A, but not AltGr (Ctrl+Alt) and not while typing: keeps ą, å and similar characters working.
+      const tgt = k.target as HTMLElement | null;
+      const typing = !!tgt && (tgt.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(tgt.tagName));
+      if (k.altKey && !k.ctrlKey && !k.metaKey && k.code === 'KeyA' && !typing) { k.preventDefault(); this.toggle(); }
     });
     this.on(document, 'click', (e) => this.onPageClick(e as MouseEvent), true);
     this.on(document, 'pointermove', (e) => this.moveGuide((e as PointerEvent).clientY), { passive: true });
@@ -218,7 +258,7 @@ export class Padiway {
     this.observer = new MutationObserver((muts) => {
       if (!muts.some((m) => [...m.addedNodes].some((n) => n !== this.host && n.nodeType === 1))) return;
       clearTimeout(this.mutTimer);
-      this.mutTimer = window.setTimeout(() => this.applyDynamic(), 300);
+      this.mutTimer = window.setTimeout(() => this.applyDynamic(), 700);
     });
     this.observer.observe(document.body, { childList: true, subtree: true });
   }
@@ -233,7 +273,8 @@ export class Padiway {
       `<button type="button" class="tile" data-act="${key}" aria-pressed="${pressed}">${icon(ic)}<span>${esc(label)}${extra}</span></button>`;
     const contrastName = { off: t.contrastOff, high: t.contrastHigh, dark: t.contrastDark, light: t.contrastLight }[s.contrast];
     const wasOpen = this.root.querySelector('.panel') && !this.panel.hidden;
-    const focusedAct = (this.root.activeElement as HTMLElement | null)?.dataset?.act;
+    const fa = this.root.activeElement as HTMLElement | null;
+    const focusSel = fa?.dataset?.act ? `[data-act="${fa.dataset.act}"]${fa.dataset.p ? `[data-p="${fa.dataset.p}"]` : ''}` : fa?.id === 'pw-lang' ? '#pw-lang' : '';
 
     this.root.innerHTML = `<style>${UI_CSS}</style>
 <div class="wrap" dir="${dir}" lang="${s.lang}" style="--pw-color:${esc(o.color)};--pw-x:${o.offsetX}px;--pw-y:${o.offsetY}px">
@@ -276,7 +317,9 @@ export class Padiway {
     <div class="foot"><a href="${REPO}" target="_blank" rel="noopener">${esc(t.about)}</a><span aria-hidden="true">Alt+A</span></div>
   </div>
 </div>`;
-    if (focusedAct) (this.root.querySelector(`[data-act="${focusedAct}"]`) as HTMLElement)?.focus();
+    if (focusSel) (this.root.querySelector(focusSel) as HTMLElement)?.focus();
+    const skip = document.querySelector('.pw-skip');
+    if (skip) skip.textContent = t.skip;
   }
 
   private profileOn(k: string) {
@@ -352,6 +395,7 @@ export class Padiway {
   }
 
   private applyDynamic() {
+    if (this.destroyed) return;
     this.applyTextSize(true);
     this.applyDataSaver();
   }
@@ -403,6 +447,9 @@ export class Padiway {
         if (m.getAttribute('srcset')) { m.dataset.pwSrcset = m.getAttribute('srcset')!; m.removeAttribute('srcset'); }
         if (!m.complete && m.getAttribute('src')) { m.dataset.pwSrc = m.getAttribute('src')!; m.removeAttribute('src'); }
       } else { m.preload = 'none'; m.pause(); }
+      if (m.parentElement instanceof HTMLPictureElement) {
+        m.parentElement.querySelectorAll('source[srcset]').forEach((src) => { (src as HTMLElement).dataset.pwSrcset = src.getAttribute('srcset')!; src.removeAttribute('srcset'); });
+      }
       m.style.setProperty('display', 'none', 'important');
       const b = document.createElement('button');
       b.type = 'button';
@@ -419,6 +466,7 @@ export class Padiway {
     if (m && m.dataset.pwParked) {
       if (m.dataset.pwSrcset) m.setAttribute('srcset', m.dataset.pwSrcset);
       if (m.dataset.pwSrc) m.setAttribute('src', m.dataset.pwSrc);
+      m.parentElement?.querySelectorAll<HTMLElement>('source[data-pw-srcset]').forEach((src) => { src.setAttribute('srcset', src.dataset.pwSrcset!); delete src.dataset.pwSrcset; });
       delete m.dataset.pwParked; delete m.dataset.pwSrc; delete m.dataset.pwSrcset;
       m.style.removeProperty('display');
       if (keep) m.dataset.pwShown = '1';

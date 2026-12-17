@@ -27,7 +27,6 @@
   "main": "dist/padiway.esm.js",
   "module": "dist/padiway.esm.js",
   "types": "dist/types/index.d.ts",
-  "browser": "dist/padiway.min.js",
   "unpkg": "dist/padiway.min.js",
   "jsdelivr": "dist/padiway.min.js",
   "exports": {
@@ -39,7 +38,10 @@
       "types": "./dist/types/react.d.ts",
       "import": "./dist/react.js"
     },
-    "./min": "./dist/padiway.min.js"
+    "./min": "./dist/padiway.min.js",
+    "./all": "./dist/padiway.all.min.js",
+    "./i18n/*": "./dist/i18n/*.js",
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",

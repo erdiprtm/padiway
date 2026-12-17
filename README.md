@@ -2,10 +2,10 @@
 
 A free, open-source accessibility toolbar for the whole web. Built for cheap phones, slow networks and local languages.
 
-- **Light:** 11 KB gzipped. No tracking, no data sent anywhere.
+- **Light:** about 12 KB gzipped. No tracking, no cookies, no analytics. The only extra request is a ~1 KB language file, and only when a visitor picks a language that is not built in.
 - **27 languages**, with full right-to-left support for Arabic, Persian and Urdu. English, Indonesian and Arabic are built in; other languages load on demand (about 1 KB each).
 - **For people new to the web:** an easy mode, and read-aloud on any text using the voices already on the phone.
-- **Saves mobile data:** images load only when tapped.
+- **Saves mobile data:** with data saver on, images load only when tapped.
 
 [Live demo](https://erdiprtm.github.io/padiway/demo/) · [Bahasa Indonesia](https://erdiprtm.github.io/padiway/demo/?lang=id) · [العربية](https://erdiprtm.github.io/padiway/demo/?lang=ar)
 
@@ -14,10 +14,12 @@ A free, open-source accessibility toolbar for the whole web. Built for cheap pho
 One line, anywhere in your page:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/padiway" data-lang="id"></script>
+<script src="https://cdn.jsdelivr.net/gh/erdiprtm/padiway@v0.1.0/dist/padiway.min.js" data-lang="id"></script>
 ```
 
-With npm:
+Or self-host: copy `dist/padiway.min.js` and the `dist/i18n/` folder to your server.
+
+With npm (after the npm release):
 
 ```bash
 npm i padiway
@@ -48,7 +50,7 @@ import { PadiwayToolbar } from 'padiway/react';
 | `data-skip-link` | `skipLink` | `true` | Adds a "Skip to main content" link if the page has none |
 | `data-auto="false"` | — | — | Load without starting, then call `new Padiway(options)` yourself |
 
-API: `padiway.open()`, `close()`, `toggle()`, `reset()`, `set('textSize', 2)`, `setLanguage('hi')`, `destroy()`. Keyboard: `Alt + A`.
+API: `padiway.open()`, `close()`, `toggle()`, `reset()`, `set('textSize', 2)`, `setLanguage('hi')`, `destroy()`. Keyboard: `Alt + A` (ignored while typing in a field, so characters like ą and å still work).
 
 ## Features
 
@@ -87,7 +89,7 @@ Translations other than English are drafts and still need review by native speak
 Files:
 
 - `dist/padiway.min.js`: English, Indonesian and Arabic built in. Other languages load from `dist/i18n/<code>.js` next to it, only when picked.
-- `dist/padiway.all.min.js`: all 27 languages in one file (23 KB gzipped). No extra requests; use it offline or on an intranet.
+- `dist/padiway.all.min.js`: all 27 languages in one file (about 24 KB gzipped). No extra requests; use it offline or on an intranet.
 
 ## Add a language
 
