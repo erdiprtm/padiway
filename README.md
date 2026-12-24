@@ -7,7 +7,7 @@ A free, open-source accessibility toolbar for the whole web. Built for cheap pho
 - **For people new to the web:** an easy mode, and read-aloud on any text using the voices already on the phone.
 - **Saves mobile data:** with data saver on, images load only when tapped.
 
-**[Live demo](https://erdiprtm.github.io/padiway/demo/)**
+**[Live demo](https://padiway.musimpanen.id/demo/)**
 
 ## Install
 

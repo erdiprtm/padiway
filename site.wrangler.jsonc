@@ -1,0 +1,9 @@
+{
+  // Landing page at padiway.musimpanen.id: static files from this repo, nothing runs server-side.
+  "name": "padiway-site",
+  "account_id": "f9b33b2c2aa81960b4d3144f45e4065e",
+  "compatibility_date": "2026-10-12",
+  "assets": { "directory": "." },
+  "workers_dev": false,
+  "routes": [{ "pattern": "padiway.musimpanen.id", "custom_domain": true }]
+}

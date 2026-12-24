@@ -58,6 +58,6 @@ This file tells AI coding agents how to add Padiway to a website. Follow it step
 
 ## Links
 
-- Website: https://erdiprtm.github.io/padiway/
+- Website: https://padiway.musimpanen.id/
 - Source and full docs: https://github.com/erdiprtm/padiway
 - License: MIT
